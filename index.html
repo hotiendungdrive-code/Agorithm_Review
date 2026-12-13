@@ -1,0 +1,3878 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cấu trúc Dữ liệu &amp; Thuật toán</title>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("dsa_theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        var theme = saved === "dark" || saved === "light" ? saved : (prefersDark ? "dark" : "light");
+        if (theme === "dark") document.documentElement.setAttribute("data-theme", "dark");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+      /* Light Surface & Typography */
+      --bg: #f8fafc;
+      --bg-subtle: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --surface-hover: #f1f5f9;
+
+      --text: #0f172a;
+      --text-secondary: #1e293b;
+      --muted: #475569;
+      --muted-light: #64748b;
+
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --border-subtle: #f1f5f9;
+
+      /* Accent (Indigo) */
+      --accent: #4f46e5;
+      --accent-hover: #4338ca;
+      --accent-soft: rgba(79, 70, 229, 0.09);
+      --accent-border: rgba(79, 70, 229, 0.3);
+      --accent-text: #3730a3;
+
+      /* Semantic */
+      --success: #047857;
+      --success-soft: rgba(16, 185, 129, 0.11);
+      --success-border: rgba(16, 185, 129, 0.34);
+
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.08);
+      --danger-border: rgba(220, 38, 38, 0.28);
+
+      --warning: #b45309;
+      --warning-soft: rgba(245, 158, 11, 0.11);
+      --warning-border: rgba(245, 158, 11, 0.34);
+
+      --info: #2563eb;
+      --info-soft: rgba(37, 99, 235, 0.09);
+      --info-border: rgba(37, 99, 235, 0.28);
+
+      /* Tab Category Colors (Links & Chips) */
+      --tab-ds: #2563eb;
+      --tab-ds-soft: rgba(37, 99, 235, 0.09);
+      --tab-ds-border: rgba(37, 99, 235, 0.30);
+
+      --tab-algo: #059669;
+      --tab-algo-soft: rgba(5, 150, 105, 0.09);
+      --tab-algo-border: rgba(5, 150, 105, 0.30);
+
+      --tab-adv: #7c3aed;
+      --tab-adv-soft: rgba(124, 58, 237, 0.09);
+      --tab-adv-border: rgba(124, 58, 237, 0.30);
+
+      --tab-math: #d97706;
+      --tab-math-soft: rgba(217, 119, 6, 0.10);
+      --tab-math-border: rgba(217, 119, 6, 0.32);
+
+      /* Code & Syntax (Light) */
+      --code-bg: #f8fafc;
+      --code-header: #f1f5f9;
+      --code-border: #e2e8f0;
+      --code-text: #0f172a;
+      --code-line: #94a3b8;
+      --tok-kw: #7c3aed;
+      --tok-type: #0369a1;
+      --tok-stl: #2563eb;
+      --tok-fn: #4f46e5;
+      --tok-str: #047857;
+      --tok-num: #c2410c;
+      --tok-cmt: #64748b;
+      --tok-pre: #be185d;
+      --tok-const: #b45309;
+
+      /* Shadows & Radii */
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.08);
+      --focus-ring: 0 0 0 3px rgba(79, 70, 229, 0.25);
+
+      --radius-xs: 5px;
+      --radius-sm: 8px;
+      --radius-md: 11px;
+      --radius-lg: 14px;
+      --radius-full: 9999px;
+
+      --topbar-h: 58px;
+      --sidebar-w: 274px;
+      --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+      color-scheme: light;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --bg-subtle: #0f172a;
+      --surface: #111c33;
+      --surface-2: #16223d;
+      --surface-hover: #1d2d4f;
+
+      --text: #f8fafc;
+      --text-secondary: #e2e8f0;
+      --muted: #cbd5e1;
+      --muted-light: #94a3b8;
+
+      --border: #243554;
+      --border-strong: #364d75;
+      --border-subtle: #192642;
+
+      --accent: #818cf8;
+      --accent-hover: #a5b4fc;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --accent-border: rgba(129, 140, 248, 0.38);
+      --accent-text: #c7d2fe;
+
+      --success: #34d399;
+      --success-soft: rgba(52, 211, 153, 0.15);
+      --success-border: rgba(52, 211, 153, 0.36);
+
+      --danger: #f87171;
+      --danger-soft: rgba(248, 113, 113, 0.14);
+      --danger-border: rgba(248, 113, 113, 0.36);
+
+      --warning: #fbbf24;
+      --warning-soft: rgba(251, 191, 36, 0.14);
+      --warning-border: rgba(251, 191, 36, 0.36);
+
+      --info: #60a5fa;
+      --info-soft: rgba(96, 165, 250, 0.15);
+      --info-border: rgba(96, 165, 250, 0.36);
+
+      /* Tab Category Colors (Dark) */
+      --tab-ds: #60a5fa;
+      --tab-ds-soft: rgba(96, 165, 250, 0.15);
+      --tab-ds-border: rgba(96, 165, 250, 0.36);
+
+      --tab-algo: #34d399;
+      --tab-algo-soft: rgba(52, 211, 153, 0.15);
+      --tab-algo-border: rgba(52, 211, 153, 0.36);
+
+      --tab-adv: #c084fc;
+      --tab-adv-soft: rgba(192, 132, 252, 0.16);
+      --tab-adv-border: rgba(192, 132, 252, 0.38);
+
+      --tab-math: #fbbf24;
+      --tab-math-soft: rgba(251, 191, 36, 0.15);
+      --tab-math-border: rgba(251, 191, 36, 0.36);
+
+      /* Code & Syntax (Dark) */
+      --code-bg: #080e1c;
+      --code-header: #0f192d;
+      --code-border: #243554;
+      --code-text: #f1f5f9;
+      --code-line: #475569;
+      --tok-kw: #c084fc;
+      --tok-type: #38bdf8;
+      --tok-stl: #60a5fa;
+      --tok-fn: #a5b4fc;
+      --tok-str: #34d399;
+      --tok-num: #fb923c;
+      --tok-cmt: #64748b;
+      --tok-pre: #f472b6;
+      --tok-const: #fbbf24;
+
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.32);
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.38);
+      --shadow-md: 0 10px 26px rgba(0, 0, 0, 0.48);
+      --focus-ring: 0 0 0 3px rgba(129, 140, 248, 0.34);
+
+      color-scheme: dark;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button { cursor: pointer; }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+
+    code, pre, kbd { font-family: var(--font-mono); }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--muted-light); }
+
+    /* ================= Topbar ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: var(--topbar-h);
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.04em;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .tabs-nav {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 8px;
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .tabs-nav::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .tab-label-short { display: none; }
+
+    .tab-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--muted-light);
+    }
+
+    .tab-btn.active .tab-count {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .topbar-spacer { flex: 1; }
+
+    .search-wrap {
+      position: relative;
+      width: 215px;
+      max-width: 100%;
+      flex-shrink: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      color: var(--muted-light);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 54px 0 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      color: var(--text);
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .search-input::placeholder { color: var(--muted-light); }
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .search-kbd {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 11px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--muted-light);
+      pointer-events: none;
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface-hover);
+      color: var(--muted);
+      display: none;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .search-wrap.has-value .search-kbd { display: none; }
+    .search-wrap.has-value .search-clear { display: grid; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      transition: background 140ms var(--ease), color 140ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .icon-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .menu-toggle { display: none; }
+
+    /* ================= App Layout ================= */
+    .app-shell {
+      display: flex;
+      min-height: calc(100vh - var(--topbar-h));
+    }
+
+    .sidebar-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 45;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      flex-shrink: 0;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      position: sticky;
+      top: var(--topbar-h);
+      height: calc(100vh - var(--topbar-h));
+      overflow-y: auto;
+      padding: 14px 10px 24px;
+    }
+
+    .sidebar-group {
+      margin-bottom: 14px;
+    }
+
+    .sidebar-group-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted-light);
+      padding: 4px 10px 6px;
+    }
+
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      padding: 8px 10px;
+      margin-bottom: 2px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: background 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .nav-item:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .nav-item-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.35;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .nav-item-sub {
+      font-size: 11.5px;
+      color: var(--muted-light);
+      font-family: var(--font-mono);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-item.active .nav-item-sub {
+      color: var(--accent);
+    }
+
+    .nav-overview {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .nav-empty {
+      padding: 12px 10px;
+      font-size: 13px;
+      color: var(--muted-light);
+    }
+
+    .search-tab-pill {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      color: var(--muted);
+      margin-left: auto;
+      flex-shrink: 0;
+    }
+
+    /* ================= Main Content ================= */
+    .main-content {
+      flex: 1;
+      min-width: 0;
+      padding: 26px 32px 64px;
+    }
+
+    .content-inner {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    /* Empty tab state */
+    .empty-notice {
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      color: var(--muted);
+      font-size: 14.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Article Header */
+    .article-header {
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .article-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-text);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      margin-bottom: 10px;
+    }
+
+    .article-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .article-title {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .article-en {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--muted-light);
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .meta-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .meta-chip-label {
+      color: var(--muted-light);
+      font-weight: 600;
+    }
+
+    .meta-chip code {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 24px;
+    }
+
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .section-heading {
+      margin: 0 0 12px;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-badge {
+      display: inline-grid;
+      place-items: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+    }
+
+    .point-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .point-list li {
+      position: relative;
+      padding-left: 18px;
+      color: var(--text-secondary);
+    }
+
+    .point-list li::before {
+      content: "";
+      position: absolute;
+      left: 3px;
+      top: 10px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      font-size: 0.88em;
+      padding: 1px 5px;
+      border-radius: 5px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--accent-text);
+      white-space: break-spaces;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+      text-align: left;
+    }
+
+    .data-table th {
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      padding: 10px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    .data-table td {
+      padding: 9px 13px;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      vertical-align: top;
+    }
+
+    .data-table tr:last-child td { border-bottom: none; }
+    .data-table tbody tr:hover td { background: var(--surface-hover); }
+
+    /* Decision Branch Cards (Techniques) */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+    }
+
+    .tech-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tech-card-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    .tech-branch-dot {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: var(--radius-xs);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      flex-shrink: 0;
+    }
+
+    .tech-card-detail {
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Pitfalls Table */
+    .pitfall-table th:nth-child(1) { color: var(--danger); }
+    .pitfall-table th:nth-child(2) { color: var(--success); }
+
+    .pitfall-wrong {
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: inline-block;
+      font-size: 13.2px;
+      border: 1px solid var(--danger-border);
+    }
+
+    .pitfall-right {
+      color: var(--success);
+      background: var(--success-soft);
+      border-radius: 6px;
+      padding: 4px 8px;
+      display: inline-block;
+      font-size: 13.2px;
+      border: 1px solid var(--success-border);
+    }
+
+    .pitfall-wrong .inline-code,
+    .pitfall-right .inline-code {
+      background: transparent;
+      border-color: transparent;
+      padding: 0;
+      color: inherit;
+      font-weight: 600;
+    }
+
+    /* ================= Visual Stage ================= */
+    .visual-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .visual-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .visual-caption {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stepper-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-btn {
+      height: 30px;
+      padding: 0 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 120ms var(--ease), border-color 120ms var(--ease), color 120ms var(--ease);
+    }
+
+    .step-btn:hover:not(:disabled) {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent-text);
+    }
+
+    .step-btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
+
+    .step-counter {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 0 8px;
+      color: var(--accent-text);
+    }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 16px 0;
+    }
+
+    .step-dot {
+      height: 6px;
+      flex: 1;
+      max-width: 44px;
+      border-radius: var(--radius-full);
+      border: none;
+      padding: 0;
+      background: var(--border);
+      transition: background 140ms var(--ease);
+    }
+
+    .step-dot.done { background: var(--accent-border); }
+    .step-dot.active { background: var(--accent); }
+
+    .step-info {
+      padding: 12px 16px 4px;
+    }
+
+    .step-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .step-note {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .visual-stage {
+      padding: 16px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .kbd-hint {
+      font-size: 11px;
+      color: var(--muted-light);
+      font-family: var(--font-mono);
+      margin-left: 4px;
+    }
+
+    /* Visual Block: Array */
+    .vis-array-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vis-block-label {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vis-style-tag {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 1px 6px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted-light);
+    }
+
+    .vis-array-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 4px 2px;
+    }
+
+    .vis-array-frame {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: var(--radius-sm);
+    }
+
+    .vis-array-frame.style-stack {
+      border-left: 3px solid var(--accent);
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 2px solid var(--border-strong);
+      border-right: 2px dashed var(--accent-border);
+      background: var(--surface-2);
+      padding: 8px 12px;
+    }
+
+    .vis-array-frame.style-queue,
+    .vis-array-frame.style-deque {
+      border-top: 2px solid var(--border-strong);
+      border-bottom: 2px solid var(--border-strong);
+      border-left: 2px dashed var(--info-border);
+      border-right: 2px dashed var(--accent-border);
+      background: var(--surface-2);
+      padding: 8px 12px;
+    }
+
+    .vis-end-cue {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-light);
+      align-self: center;
+      padding: 0 4px;
+      white-space: nowrap;
+    }
+
+    .vis-cells {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 5px;
+    }
+
+    .vis-cell-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .vis-pointers {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      min-height: 4px;
+    }
+
+    .vis-ptr-badge {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #ffffff;
+      white-space: nowrap;
+      line-height: 1.35;
+    }
+
+    .vis-ptr-arrow {
+      font-size: 9px;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .vis-cell {
+      min-width: 44px;
+      height: 40px;
+      padding: 0 9px;
+      border-radius: var(--radius-xs);
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      white-space: nowrap;
+      transition: transform 140ms var(--ease), border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .vis-cell.state-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+      transform: translateY(-1px);
+    }
+
+    .vis-cell.state-done {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .vis-cell.state-muted {
+      opacity: 0.45;
+      border-style: dashed;
+      background: var(--bg-subtle);
+    }
+
+    .vis-idx {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-light);
+      line-height: 1.2;
+    }
+
+    /* Visual Block: Arrow */
+    .vis-arrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      font-size: 12.8px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .vis-arrow-icon {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    /* Visual Block: Grid */
+    .vis-grid-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .vis-grid-scroll {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .vis-grid {
+      border-collapse: separate;
+      border-spacing: 3px;
+      font-family: var(--font-mono);
+      font-size: 12.8px;
+    }
+
+    .vis-grid th {
+      padding: 4px 9px;
+      font-weight: 700;
+      font-size: 11.5px;
+      color: var(--muted-light);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .vis-grid td {
+      min-width: 44px;
+      padding: 6px 10px;
+      text-align: center;
+      border-radius: 5px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .vis-grid td.state-active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-weight: 700;
+    }
+
+    .vis-grid td.state-done {
+      border-color: var(--success);
+      background: var(--success-soft);
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* Visual Block: Tree SVG */
+    .vis-tree-wrap {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow-x: auto;
+    }
+
+    .vis-tree-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      font-family: var(--font-mono);
+    }
+
+    /* ================= Code Block ================= */
+    .code-card {
+      border: 1px solid var(--code-border);
+      border-radius: var(--radius-md);
+      background: var(--code-bg);
+      overflow: hidden;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .code-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--code-header);
+      border-bottom: 1px solid var(--code-border);
+    }
+
+    .code-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .code-lang {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+
+    .code-headers-pill {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .copy-btn:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+
+    .copy-btn.copied {
+      background: var(--success-soft);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .code-body {
+      display: flex;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    .code-lines {
+      user-select: none;
+      text-align: right;
+      padding: 0 12px 0 14px;
+      color: var(--code-line);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.62;
+      border-right: 1px solid var(--code-border);
+      flex-shrink: 0;
+    }
+
+    .code-pre {
+      margin: 0;
+      padding: 0 16px;
+      font-family: var(--font-mono);
+      font-size: 13.2px;
+      line-height: 1.62;
+      color: var(--code-text);
+      tab-size: 4;
+      flex: 1;
+    }
+
+    .tok-kw { color: var(--tok-kw); font-weight: 600; }
+    .tok-type { color: var(--tok-type); font-weight: 600; }
+    .tok-stl { color: var(--tok-stl); }
+    .tok-fn { color: var(--tok-fn); }
+    .tok-str { color: var(--tok-str); }
+    .tok-num { color: var(--tok-num); }
+    .tok-cmt { color: var(--tok-cmt); font-style: italic; }
+    .tok-pre { color: var(--tok-pre); }
+    .tok-const { color: var(--tok-const); font-weight: 600; }
+
+    /* ================= Links Tab & Related Box ================= */
+    .tab-legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 18px;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tab-legend-title {
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-right: 2px;
+    }
+
+    .tab-legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+
+    .tab-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .tab-dot.tab-ds { background: var(--tab-ds); }
+    .tab-dot.tab-algo { background: var(--tab-algo); }
+    .tab-dot.tab-adv { background: var(--tab-adv); }
+    .tab-dot.tab-math { background: var(--tab-math); }
+
+    .link-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.3;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 120ms var(--ease), background 120ms var(--ease), border-color 120ms var(--ease), box-shadow 120ms var(--ease);
+    }
+
+    .link-chip:hover {
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .link-chip.tab-ds {
+      border-color: var(--tab-ds-border);
+      background: var(--tab-ds-soft);
+      color: var(--text);
+    }
+    .link-chip.tab-ds:hover { border-color: var(--tab-ds); }
+    .link-chip.tab-ds .link-chip-tag { color: var(--tab-ds); }
+
+    .link-chip.tab-algo {
+      border-color: var(--tab-algo-border);
+      background: var(--tab-algo-soft);
+      color: var(--text);
+    }
+    .link-chip.tab-algo:hover { border-color: var(--tab-algo); }
+    .link-chip.tab-algo .link-chip-tag { color: var(--tab-algo); }
+
+    .link-chip.tab-adv {
+      border-color: var(--tab-adv-border);
+      background: var(--tab-adv-soft);
+      color: var(--text);
+    }
+    .link-chip.tab-adv:hover { border-color: var(--tab-adv); }
+    .link-chip.tab-adv .link-chip-tag { color: var(--tab-adv); }
+
+    .link-chip.tab-math {
+      border-color: var(--tab-math-border);
+      background: var(--tab-math-soft);
+      color: var(--text);
+    }
+    .link-chip.tab-math:hover { border-color: var(--tab-math); }
+    .link-chip.tab-math .link-chip-tag { color: var(--tab-math); }
+
+    .link-chip-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+    }
+
+    .link-chip.is-current {
+      box-shadow: 0 0 0 2px var(--accent-border);
+    }
+
+    /* Chains Flow Cards */
+    .chain-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .chain-card-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .chain-num {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: var(--radius-xs);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid var(--accent-border);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .chain-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .chain-summary {
+      margin: 3px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .chain-flow-scroll {
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+    }
+
+    .chain-flow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 100%;
+    }
+
+    .chain-step {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .chain-step.is-group {
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border-strong);
+      background: var(--bg-subtle);
+    }
+
+    .chain-arrow {
+      color: var(--muted-light);
+      font-size: 16px;
+      font-weight: 700;
+      flex-shrink: 0;
+      user-select: none;
+      padding: 0 2px;
+    }
+
+    /* Combos Filter Toolbar & Cards */
+    .combo-toolbar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 15px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .filter-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      transition: background 120ms var(--ease), color 120ms var(--ease), border-color 120ms var(--ease);
+    }
+
+    .filter-chip:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+    .filter-chip.active {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border-color: var(--accent-border);
+    }
+
+    .filter-chip-count {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      opacity: 0.78;
+    }
+
+    .combo-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .combo-filter-input-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 210px;
+    }
+
+    .combo-filter-input {
+      width: 100%;
+      height: 34px;
+      padding: 0 32px 0 32px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 13.5px;
+      color: var(--text);
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .combo-filter-input::placeholder { color: var(--muted-light); }
+    .combo-filter-input:focus {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .combo-filter-clear {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface-hover);
+      color: var(--muted);
+      display: none;
+      place-items: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .combo-filter-input-wrap.has-value .combo-filter-clear { display: grid; }
+
+    .combo-count {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-light);
+      white-space: nowrap;
+    }
+
+    .combo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .combo-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px 18px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .combo-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .combo-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .combo-cat-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--radius-full);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .combo-formula {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .combo-plus {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted-light);
+      user-select: none;
+    }
+
+    .combo-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 13.8px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .combo-row {
+      display: flex;
+      gap: 8px;
+      align-items: baseline;
+    }
+
+    .combo-row-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted-light);
+      min-width: 104px;
+      flex-shrink: 0;
+    }
+
+    .combo-row-val { flex: 1; min-width: 0; }
+
+    .card-flash {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px var(--accent-soft), var(--shadow-sm) !important;
+    }
+
+    /* Article Related Links Box */
+    .related-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .related-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .related-head .section-heading { margin: 0; }
+
+    .related-map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      font-size: 12px;
+      font-weight: 600;
+      transition: background 120ms var(--ease);
+    }
+
+    .related-map-btn:hover { background: var(--surface-hover); }
+
+    .related-groups {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .related-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .related-group:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .related-group-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-light);
+    }
+
+    .related-edge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .related-edge-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+    }
+
+    .related-edge-note {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .related-combo-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .related-combo-item {
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .related-combo-title {
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      align-self: flex-start;
+    }
+
+    .related-combo-title:hover { color: var(--accent-text); }
+
+    .related-combo-item .link-chip {
+      padding: 3px 8px;
+      font-size: 12.2px;
+    }
+
+    .sidebar-cat-count {
+      margin-left: auto;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--muted-light);
+    }
+
+    .nav-item.active .sidebar-cat-count { color: var(--accent); }
+
+    /* Footer Prev/Next */
+    .pager {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .pager-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      text-align: left;
+      transition: border-color 140ms var(--ease), background 140ms var(--ease);
+    }
+
+    .pager-btn:hover {
+      border-color: var(--accent-border);
+      background: var(--surface-hover);
+    }
+
+    .pager-btn.next { text-align: right; grid-column: 2; }
+
+    .pager-dir {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted-light);
+    }
+
+    .pager-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent-text);
+    }
+
+    /* ================= Responsive ================= */
+    @media (max-width: 1380px) {
+      .topbar {
+        gap: 8px;
+        padding: 0 12px;
+      }
+
+      .brand-title { font-size: 14px; }
+      .tabs-nav { margin-left: 4px; gap: 3px; }
+
+      .tab-btn {
+        gap: 5px;
+        padding: 6px 8px;
+        font-size: 12.5px;
+      }
+
+      .search-wrap { width: 180px; }
+    }
+
+    @media (max-width: 1220px) {
+      .tab-label-full { display: none; }
+      .tab-label-short { display: inline; }
+      .tab-btn { padding: 6px 9px; font-size: 13px; }
+      .search-wrap { width: 175px; }
+    }
+
+    @media (max-width: 960px) {
+      .topbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .menu-toggle { display: grid; }
+      .brand-title { font-size: 14px; }
+      .tab-label-full { display: inline; }
+      .tab-label-short { display: none; }
+      .tabs-nav { order: 3; width: 100%; margin-left: 0; padding: 2px 0; gap: 4px; }
+      .search-wrap { width: 180px; }
+
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        height: 100vh;
+        z-index: 50;
+        transform: translateX(-100%);
+        transition: transform 200ms var(--ease);
+        box-shadow: var(--shadow-md);
+      }
+
+      body.sidebar-open .sidebar { transform: translateX(0); }
+      body.sidebar-open .sidebar-backdrop { display: block; }
+
+      .main-content { padding: 18px 16px 48px; }
+      .article-title { font-size: 22px; }
+      .kbd-hint { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .tab-label-full { display: none; }
+      .tab-label-short { display: inline; }
+      .tab-btn { padding: 6px 8px; font-size: 12.5px; }
+      .combo-row { flex-direction: column; gap: 2px; }
+      .combo-row-label { min-width: 0; }
+    }
+
+    @media (max-width: 560px) {
+      .search-wrap { width: 100%; order: 4; }
+      .topbar-spacer { display: none; }
+      .topbar-actions { margin-left: auto; }
+      .pager { grid-template-columns: 1fr; }
+      .pager-btn.next { grid-column: 1; text-align: left; }
+    }
+
+    /* ================= Print ================= */
+    @media print {
+      :root, [data-theme="dark"] {
+        --bg: #ffffff;
+        --bg-subtle: #f8fafc;
+        --surface: #ffffff;
+        --surface-2: #f8fafc;
+        --text: #0f172a;
+        --text-secondary: #1e293b;
+        --muted: #475569;
+        --muted-light: #64748b;
+        --border: #cbd5e1;
+        --border-strong: #94a3b8;
+        --border-subtle: #e2e8f0;
+        --accent: #3730a3;
+        --accent-soft: #eef2ff;
+        --accent-border: #a5b4fc;
+        --accent-text: #312e81;
+        --code-bg: #f8fafc;
+        --code-header: #f1f5f9;
+        --code-border: #cbd5e1;
+        --code-text: #0f172a;
+      }
+
+      body { background: #ffffff; font-size: 13px; }
+      .topbar, .sidebar, .sidebar-backdrop, .copy-btn, .stepper-bar, .step-dots, .pager, .combo-toolbar, .related-map-btn { display: none !important; }
+      .main-content { padding: 0; }
+      .content-inner { max-width: none; }
+      .section-card, .visual-card, .code-card, .table-wrap, .tech-card, .chain-card, .combo-card, .related-card {
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .code-body { overflow: visible; }
+      .code-pre { white-space: pre-wrap; word-break: break-word; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <button type="button" class="icon-btn menu-toggle" id="menuToggle" aria-label="Mở danh mục" title="Danh mục">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <div class="brand">
+      <span class="brand-mark">{ }</span>
+      <span class="brand-title">Cấu trúc Dữ liệu &amp; Thuật toán</span>
+    </div>
+
+    <nav class="tabs-nav" id="tabsNav" aria-label="Chuyên mục chính"></nav>
+
+    <div class="topbar-spacer"></div>
+
+    <div class="search-wrap" id="searchWrap">
+      <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="search" id="searchInput" class="search-input" placeholder="Tìm nhanh..." autocomplete="off" aria-label="Tìm kiếm nội dung">
+      <span class="search-kbd">/</span>
+      <button type="button" id="searchClear" class="search-clear" aria-label="Xóa tìm kiếm">&times;</button>
+    </div>
+
+    <div class="topbar-actions">
+      <button type="button" class="icon-btn" id="printBtn" aria-label="In trang" title="In trang">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Đổi giao diện sáng tối" title="Chế độ Sáng / Tối"></button>
+    </div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Danh sách bài học"></aside>
+    <main class="main-content" id="mainContent">
+      <div class="content-inner" id="contentInner"></div>
+    </main>
+  </div>
+
+  <script src="data-ds.js"></script>
+  <script src="data-algo.js"></script>
+  <script src="data-math.js"></script>
+  <script src="data-links.js"></script>
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         1. Data Registry & Tab Configuration
+         ===================================================================== */
+      function safeDataset(raw) {
+        if (!raw || typeof raw !== "object") return { overview: null, groups: [], items: [] };
+        return {
+          overview: raw.overview || null,
+          groups: Array.isArray(raw.groups) ? raw.groups : [],
+          items: Array.isArray(raw.items) ? raw.items : []
+        };
+      }
+
+      function safeLinksDataset(raw) {
+        if (!raw || typeof raw !== "object") return { chains: [], edges: [], combos: [] };
+        return {
+          chains: Array.isArray(raw.chains) ? raw.chains : [],
+          edges: Array.isArray(raw.edges) ? raw.edges : [],
+          combos: Array.isArray(raw.combos) ? raw.combos : []
+        };
+      }
+
+      var DATA_LINKS = safeLinksDataset(window.DATA_LINKS);
+
+      var TABS = [
+        { id: "ds", label: "Cấu trúc dữ liệu", shortLabel: "CTDL", kind: "ds", data: safeDataset(window.DATA_DS) },
+        { id: "algo", label: "Thuật toán", shortLabel: "Thuật toán", kind: "algo", data: safeDataset(window.DATA_ALGO) },
+        { id: "adv", label: "Thuật toán nâng cao", shortLabel: "Nâng cao", kind: "algo", data: safeDataset(window.DATA_ADV) },
+        { id: "math", label: "Nền tảng toán", shortLabel: "Toán", kind: "math", data: safeDataset(window.DATA_MATH) },
+        { id: "links", label: "Liên hệ", shortLabel: "Liên hệ", kind: "links", data: { overview: null, groups: [], items: [] }, links: DATA_LINKS }
+      ];
+
+      var TAB_BADGE = {
+        ds: { tag: "DS", name: "Cấu trúc dữ liệu" },
+        algo: { tag: "TT", name: "Thuật toán" },
+        adv: { tag: "NC", name: "Thuật toán nâng cao" },
+        math: { tag: "Toán", name: "Nền tảng toán" }
+      };
+
+      function getTab(tabId) {
+        for (var i = 0; i < TABS.length; i++) {
+          if (TABS[i].id === tabId) return TABS[i];
+        }
+        return TABS[0];
+      }
+
+      // Cross-tab item lookup map ("tab:id" -> info)
+      var ITEM_LOOKUP = {};
+      for (var li = 0; li < TABS.length; li++) {
+        var lt = TABS[li];
+        if (lt.kind === "links") continue;
+        for (var lj = 0; lj < lt.data.items.length; lj++) {
+          var lit = lt.data.items[lj];
+          ITEM_LOOKUP[lt.id + ":" + lit.id] = {
+            tab: lt.id,
+            id: lit.id,
+            title: lit.title,
+            titleEn: lit.titleEn || "",
+            tabShort: lt.shortLabel
+          };
+        }
+      }
+
+      function nodeKey(ref) {
+        return ref && ref.tab && ref.id ? (ref.tab + ":" + ref.id) : "";
+      }
+
+      function resolveNodeInfo(ref) {
+        var tab = ref && ref.tab ? ref.tab : "ds";
+        var id = ref && ref.id ? ref.id : "";
+        var found = ITEM_LOOKUP[tab + ":" + id];
+        var badge = TAB_BADGE[tab] || { tag: tab.toUpperCase(), name: tab };
+        return {
+          tab: tab,
+          id: id,
+          title: found ? found.title : id,
+          titleEn: found ? found.titleEn : "",
+          exists: Boolean(found),
+          tag: badge.tag
+        };
+      }
+
+      // Precompute combo categories (in declaration order) with counts
+      var COMBO_CATEGORIES = [];
+      (function () {
+        var catIndex = {};
+        for (var i = 0; i < DATA_LINKS.combos.length; i++) {
+          var cat = DATA_LINKS.combos[i].category || "Khác";
+          if (catIndex[cat] === undefined) {
+            catIndex[cat] = COMBO_CATEGORIES.length;
+            COMBO_CATEGORIES.push({ name: cat, count: 1 });
+          } else {
+            COMBO_CATEGORIES[catIndex[cat]].count++;
+          }
+        }
+      })();
+
+      // Precompute deduplicated related links per article ("tab:id" -> { prereqs, nexts, combos })
+      var LINKS_BY_ITEM = {};
+      (function () {
+        function ensureBucket(key) {
+          if (!LINKS_BY_ITEM[key]) {
+            LINKS_BY_ITEM[key] = {
+              prereqMap: {},
+              prereqs: [],
+              nextMap: {},
+              nexts: [],
+              comboMap: {},
+              combos: []
+            };
+          }
+          return LINKS_BY_ITEM[key];
+        }
+
+        function addPrereq(targetKey, fromRef, note) {
+          var fk = nodeKey(fromRef);
+          if (!targetKey || !fk || fk === targetKey) return;
+          var bucket = ensureBucket(targetKey);
+          if (!bucket.prereqMap[fk]) {
+            var entry = { ref: fromRef, note: note || "" };
+            bucket.prereqMap[fk] = entry;
+            bucket.prereqs.push(entry);
+          } else if (!bucket.prereqMap[fk].note && note) {
+            bucket.prereqMap[fk].note = note;
+          }
+        }
+
+        function addNext(sourceKey, toRef, note) {
+          var tk = nodeKey(toRef);
+          if (!sourceKey || !tk || tk === sourceKey) return;
+          var bucket = ensureBucket(sourceKey);
+          if (!bucket.nextMap[tk]) {
+            var entry = { ref: toRef, note: note || "" };
+            bucket.nextMap[tk] = entry;
+            bucket.nexts.push(entry);
+          } else if (!bucket.nextMap[tk].note && note) {
+            bucket.nextMap[tk].note = note;
+          }
+        }
+
+        // 1) Direct edges take priority for note text
+        for (var e = 0; e < DATA_LINKS.edges.length; e++) {
+          var edge = DATA_LINKS.edges[e];
+          if (!edge || !edge.from || !edge.to) continue;
+          var fk = nodeKey(edge.from);
+          var tk = nodeKey(edge.to);
+          if (!fk || !tk || fk === tk) continue;
+          addPrereq(tk, edge.from, edge.note || "");
+          addNext(fk, edge.to, edge.note || "");
+        }
+
+        // 2) Adjacent steps in chains (deduplicated against edges)
+        for (var c = 0; c < DATA_LINKS.chains.length; c++) {
+          var chain = DATA_LINKS.chains[c];
+          if (!chain || !Array.isArray(chain.steps)) continue;
+          var chainNote = chain.title ? ("Mạch: " + chain.title) : "";
+          for (var s = 0; s < chain.steps.length; s++) {
+            var curStep = Array.isArray(chain.steps[s]) ? chain.steps[s] : [];
+            var prevStep = s > 0 && Array.isArray(chain.steps[s - 1]) ? chain.steps[s - 1] : [];
+            var nextStep = s + 1 < chain.steps.length && Array.isArray(chain.steps[s + 1]) ? chain.steps[s + 1] : [];
+            for (var a = 0; a < curStep.length; a++) {
+              var curKey = nodeKey(curStep[a]);
+              if (!curKey) continue;
+              for (var p = 0; p < prevStep.length; p++) {
+                addPrereq(curKey, prevStep[p], chainNote);
+              }
+              for (var n = 0; n < nextStep.length; n++) {
+                addNext(curKey, nextStep[n], chainNote);
+              }
+            }
+          }
+        }
+
+        // 3) Combos containing each article
+        for (var b = 0; b < DATA_LINKS.combos.length; b++) {
+          var combo = DATA_LINKS.combos[b];
+          if (!combo || !Array.isArray(combo.parts)) continue;
+          var cid = combo.id || ("combo-" + b);
+          for (var pi = 0; pi < combo.parts.length; pi++) {
+            var pk = nodeKey(combo.parts[pi]);
+            if (!pk) continue;
+            var bucket = ensureBucket(pk);
+            if (!bucket.comboMap[cid]) {
+              bucket.comboMap[cid] = true;
+              bucket.combos.push(combo);
+            }
+          }
+        }
+      })();
+
+      /* =====================================================================
+         2. Helpers: HTML Escape, Inline Markdown, Vietnamese Search Normalize
+         ===================================================================== */
+      function escapeHtml(str) {
+        return String(str == null ? "" : str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderInline(text) {
+        if (text == null) return "";
+        var src = String(text);
+        var codeTokens = [];
+        var withPlaceholders = src.replace(/`([^`]+)`/g, function (_, inner) {
+          var idx = codeTokens.length;
+          codeTokens.push('<code class="inline-code">' + escapeHtml(inner) + "</code>");
+          return "\uE000C" + idx + "\uE001";
+        });
+        var safe = escapeHtml(withPlaceholders);
+        safe = safe.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+        safe = safe.replace(/(^|[\s(])\*([^*\s][^*]*?[^*\s]|[^*\s])\*(?=[\s.,;:!?)\u2014-]|$)/g, "$1<em>$2</em>");
+        safe = safe.replace(/\n/g, "<br>");
+        return safe.replace(/\uE000C(\d+)\uE001/g, function (_, idx) {
+          return codeTokens[Number(idx)];
+        });
+      }
+
+      function normalizeVi(str) {
+        return String(str == null ? "" : str)
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/đ/g, "d")
+          .replace(/Đ/g, "D")
+          .toLowerCase()
+          .trim();
+      }
+
+      function buildSearchHaystack(item, groupLabel) {
+        var chunks = [item.id, item.title, item.titleEn, groupLabel, item.complexity, item.bounds];
+        var listFields = [item.essence, item.idea, item.conditions, item.applications];
+        for (var i = 0; i < listFields.length; i++) {
+          if (Array.isArray(listFields[i])) chunks.push(listFields[i].join(" "));
+        }
+        if (item.table) {
+          var tCols = item.table.headers || item.table.columns;
+          if (Array.isArray(tCols)) chunks.push(tCols.join(" "));
+          if (Array.isArray(item.table.rows)) {
+            for (var r = 0; r < item.table.rows.length; r++) {
+              if (Array.isArray(item.table.rows[r])) chunks.push(item.table.rows[r].join(" "));
+            }
+          }
+        }
+        if (Array.isArray(item.techniques)) {
+          for (var j = 0; j < item.techniques.length; j++) {
+            chunks.push(item.techniques[j].label, item.techniques[j].detail);
+          }
+        }
+        if (Array.isArray(item.pitfalls)) {
+          for (var k = 0; k < item.pitfalls.length; k++) {
+            chunks.push(item.pitfalls[k].wrong, item.pitfalls[k].right, item.pitfalls[k].note);
+          }
+        }
+        return normalizeVi(chunks.filter(Boolean).join(" "));
+      }
+
+      function buildComboHaystack(combo) {
+        var chunks = [combo.id, combo.category, combo.title, combo.problem, combo.how];
+        if (Array.isArray(combo.parts)) {
+          for (var i = 0; i < combo.parts.length; i++) {
+            var info = resolveNodeInfo(combo.parts[i]);
+            chunks.push(info.id, info.title, info.titleEn, info.tag);
+          }
+        }
+        return normalizeVi(chunks.filter(Boolean).join(" "));
+      }
+
+      function buildChainHaystack(chain) {
+        var chunks = [chain.id, chain.title, chain.summary];
+        if (Array.isArray(chain.steps)) {
+          for (var s = 0; s < chain.steps.length; s++) {
+            var step = Array.isArray(chain.steps[s]) ? chain.steps[s] : [];
+            for (var j = 0; j < step.length; j++) {
+              var info = resolveNodeInfo(step[j]);
+              chunks.push(info.id, info.title, info.titleEn, info.tag);
+            }
+          }
+        }
+        return normalizeVi(chunks.filter(Boolean).join(" "));
+      }
+
+      // Precompute search index for all tabs (including chains & combos in DATA_LINKS)
+      var SEARCH_INDEX = [];
+      for (var ti = 0; ti < TABS.length; ti++) {
+        var t = TABS[ti];
+        if (t.kind === "links") continue;
+        var gMap = {};
+        for (var gi = 0; gi < t.data.groups.length; gi++) {
+          gMap[t.data.groups[gi].id] = t.data.groups[gi].label;
+        }
+        for (var ii = 0; ii < t.data.items.length; ii++) {
+          var it = t.data.items[ii];
+          var gLabel = gMap[it.group] || "";
+          SEARCH_INDEX.push({
+            tabId: t.id,
+            viewId: it.id,
+            focusId: "",
+            tabShort: t.shortLabel,
+            title: it.title,
+            sub: it.titleEn || "",
+            groupLabel: gLabel,
+            haystack: buildSearchHaystack(it, gLabel)
+          });
+        }
+      }
+
+      for (var ci = 0; ci < DATA_LINKS.chains.length; ci++) {
+        var ch = DATA_LINKS.chains[ci];
+        SEARCH_INDEX.push({
+          tabId: "links",
+          viewId: "chains",
+          focusId: ch.id || "",
+          tabShort: "Mạch",
+          title: ch.title || ch.id,
+          sub: "Mạch tiến hóa",
+          groupLabel: "Mạch tiến hóa",
+          haystack: buildChainHaystack(ch)
+        });
+      }
+
+      var COMBO_HAYSTACKS = {};
+      for (var bi = 0; bi < DATA_LINKS.combos.length; bi++) {
+        var cb = DATA_LINKS.combos[bi];
+        var cbHay = buildComboHaystack(cb);
+        COMBO_HAYSTACKS[cb.id || ("combo-" + bi)] = cbHay;
+        SEARCH_INDEX.push({
+          tabId: "links",
+          viewId: "combos",
+          focusId: cb.id || "",
+          tabShort: "Tổ hợp",
+          title: cb.title || cb.id,
+          sub: cb.category || "Tổ hợp thuật toán",
+          groupLabel: cb.category || "Tổ hợp thuật toán",
+          haystack: cbHay
+        });
+      }
+
+      /* =====================================================================
+         3. C++14 Single-Pass Syntax Highlighter
+         ===================================================================== */
+      var CPP_KEYWORDS = {
+        "alignas": 1, "alignof": 1, "and": 1, "auto": 1, "break": 1, "case": 1,
+        "catch": 1, "class": 1, "const": 1, "constexpr": 1, "continue": 1,
+        "default": 1, "delete": 1, "do": 1, "else": 1, "enum": 1, "explicit": 1,
+        "extern": 1, "false": 1, "for": 1, "friend": 1, "goto": 1, "if": 1,
+        "inline": 1, "mutable": 1, "namespace": 1, "new": 1, "noexcept": 1,
+        "nullptr": 1, "operator": 1, "or": 1, "private": 1, "protected": 1,
+        "public": 1, "return": 1, "sizeof": 1, "static": 1, "static_cast": 1,
+        "struct": 1, "switch": 1, "template": 1, "this": 1, "throw": 1,
+        "true": 1, "try": 1, "typedef": 1, "typename": 1, "union": 1,
+        "using": 1, "virtual": 1, "while": 1
+      };
+
+      var CPP_TYPES = {
+        "bool": 1, "char": 1, "double": 1, "float": 1, "int": 1, "long": 1,
+        "short": 1, "signed": 1, "size_t": 1, "unsigned": 1, "void": 1,
+        "int64_t": 1, "uint64_t": 1, "int32_t": 1
+      };
+
+      var CPP_STL = {
+        "std": 1, "vector": 1, "string": 1, "stack": 1, "queue": 1, "deque": 1,
+        "priority_queue": 1, "set": 1, "multiset": 1, "map": 1, "unordered_map": 1,
+        "unordered_set": 1, "pair": 1, "tuple": 1, "greater": 1, "less": 1,
+        "min": 1, "max": 1, "swap": 1, "sort": 1, "lower_bound": 1, "upper_bound": 1,
+        "fixed": 1, "setprecision": 1, "fabs": 1, "abs": 1, "sqrt": 1, "gcd": 1,
+        "cout": 1, "cin": 1, "endl": 1, "push_back": 1, "pop_back": 1,
+        "push_front": 1, "pop_front": 1, "push": 1, "pop": 1, "top": 1,
+        "front": 1, "back": 1, "empty": 1, "size": 1, "begin": 1, "end": 1,
+        "find": 1, "erase": 1, "insert": 1, "reserve": 1, "resize": 1,
+        "substr": 1, "fill": 1, "make_pair": 1, "emplace_back": 1, "first": 1,
+        "second": 1, "assign": 1, "clear": 1, "count": 1, "reverse": 1,
+        "numeric_limits": 1, "tie": 1
+      };
+
+      function highlightCpp(code) {
+        var src = String(code == null ? "" : code).replace(/\r\n/g, "\n");
+        var i = 0;
+        var n = src.length;
+        var out = "";
+
+        while (i < n) {
+          var ch = src.charAt(i);
+          var next = i + 1 < n ? src.charAt(i + 1) : "";
+
+          // Line comment
+          if (ch === "/" && next === "/") {
+            var endLine = src.indexOf("\n", i);
+            if (endLine === -1) endLine = n;
+            out += '<span class="tok-cmt">' + escapeHtml(src.slice(i, endLine)) + "</span>";
+            i = endLine;
+            continue;
+          }
+
+          // Block comment
+          if (ch === "/" && next === "*") {
+            var endBlk = src.indexOf("*/", i + 2);
+            endBlk = endBlk === -1 ? n : endBlk + 2;
+            out += '<span class="tok-cmt">' + escapeHtml(src.slice(i, endBlk)) + "</span>";
+            i = endBlk;
+            continue;
+          }
+
+          // Preprocessor directive at line start
+          if (ch === "#" && (i === 0 || src.charAt(i - 1) === "\n" || /^[ \t]*$/.test(src.slice(src.lastIndexOf("\n", i) + 1, i)))) {
+            var preEnd = src.indexOf("\n", i);
+            if (preEnd === -1) preEnd = n;
+            out += '<span class="tok-pre">' + escapeHtml(src.slice(i, preEnd)) + "</span>";
+            i = preEnd;
+            continue;
+          }
+
+          // String or char literal
+          if (ch === '"' || ch === "'") {
+            var quote = ch;
+            var j = i + 1;
+            while (j < n) {
+              if (src.charAt(j) === "\\") {
+                j += 2;
+              } else if (src.charAt(j) === quote) {
+                j++;
+                break;
+              } else if (src.charAt(j) === "\n") {
+                break;
+              } else {
+                j++;
+              }
+            }
+            out += '<span class="tok-str">' + escapeHtml(src.slice(i, j)) + "</span>";
+            i = j;
+            continue;
+          }
+
+          // Number literal
+          if ((ch >= "0" && ch <= "9") || (ch === "." && next >= "0" && next <= "9")) {
+            var numMatch = src.slice(i).match(/^(?:0[xX][0-9a-fA-F]+|0[bB][01]+|\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)(?:[uUlLfF]+)?/);
+            if (numMatch) {
+              out += '<span class="tok-num">' + escapeHtml(numMatch[0]) + "</span>";
+              i += numMatch[0].length;
+              continue;
+            }
+          }
+
+          // Identifier
+          if ((ch >= "a" && ch <= "z") || (ch >= "A" && ch <= "Z") || ch === "_") {
+            var idEnd = i + 1;
+            while (idEnd < n && /[a-zA-Z0-9_]/.test(src.charAt(idEnd))) idEnd++;
+            var word = src.slice(i, idEnd);
+            var safeWord = escapeHtml(word);
+            if (CPP_KEYWORDS[word]) {
+              out += '<span class="tok-kw">' + safeWord + "</span>";
+            } else if (CPP_TYPES[word]) {
+              out += '<span class="tok-type">' + safeWord + "</span>";
+            } else if (CPP_STL[word]) {
+              out += '<span class="tok-stl">' + safeWord + "</span>";
+            } else if (/^[A-Z][A-Z0-9_]{1,}$/.test(word)) {
+              out += '<span class="tok-const">' + safeWord + "</span>";
+            } else {
+              // Check if function call
+              var look = idEnd;
+              while (look < n && src.charAt(look) === " ") look++;
+              if (src.charAt(look) === "(") {
+                out += '<span class="tok-fn">' + safeWord + "</span>";
+              } else {
+                out += safeWord;
+              }
+            }
+            i = idEnd;
+            continue;
+          }
+
+          out += escapeHtml(ch);
+          i++;
+        }
+
+        return out;
+      }
+
+      /* =====================================================================
+         4. Visual Block Renderers (array, arrow, grid, tree)
+         ===================================================================== */
+      var svgMarkerSeq = 0;
+
+      function renderArrayBlock(block) {
+        var cells = Array.isArray(block.cells) ? block.cells : [];
+        var indices = Array.isArray(block.indices) ? block.indices : null;
+        var activeSet = {};
+        var doneSet = {};
+        var mutedSet = {};
+        var ptrMap = {};
+
+        (block.active || []).forEach(function (idx) { activeSet[idx] = true; });
+        (block.done || []).forEach(function (idx) { doneSet[idx] = true; });
+        (block.muted || []).forEach(function (idx) { mutedSet[idx] = true; });
+        (block.pointers || []).forEach(function (p) {
+          if (p && typeof p.idx === "number") {
+            if (!ptrMap[p.idx]) ptrMap[p.idx] = [];
+            ptrMap[p.idx].push(p.text);
+          }
+        });
+
+        var style = block.style || "cells";
+        var styleTag = "";
+        if (style === "stack") styleTag = '<span class="vis-style-tag">LIFO</span>';
+        else if (style === "queue") styleTag = '<span class="vis-style-tag">FIFO</span>';
+        else if (style === "deque") styleTag = '<span class="vis-style-tag">2 đầu</span>';
+
+        var labelHtml = block.label || styleTag
+          ? '<div class="vis-block-label">' + (block.label ? renderInline(block.label) : "") + styleTag + "</div>"
+          : "";
+
+        var cellsHtml = "";
+        for (var i = 0; i < cells.length; i++) {
+          var cls = "vis-cell";
+          if (activeSet[i]) cls += " state-active";
+          else if (doneSet[i]) cls += " state-done";
+          else if (mutedSet[i]) cls += " state-muted";
+
+          var ptrs = ptrMap[i];
+          var ptrHtml = "";
+          if (ptrs && ptrs.length) {
+            ptrHtml = '<div class="vis-pointers">' +
+              ptrs.map(function (txt) { return '<span class="vis-ptr-badge">' + escapeHtml(txt) + "</span>"; }).join("") +
+              '<span class="vis-ptr-arrow">&#9660;</span></div>';
+          }
+
+          var idxHtml = indices && indices[i] !== undefined
+            ? '<div class="vis-idx">' + escapeHtml(indices[i]) + "</div>"
+            : "";
+
+          cellsHtml += '<div class="vis-cell-col">' + ptrHtml +
+            '<div class="' + cls + '">' + escapeHtml(cells[i]) + "</div>" +
+            idxHtml + "</div>";
+        }
+
+        var leftCue = "";
+        var rightCue = "";
+        if (style === "stack") {
+          rightCue = '<span class="vis-end-cue">&#8644; top</span>';
+        } else if (style === "queue") {
+          leftCue = '<span class="vis-end-cue">&larr; pop</span>';
+          rightCue = '<span class="vis-end-cue">&larr; push</span>';
+        } else if (style === "deque") {
+          leftCue = '<span class="vis-end-cue">&#8644; front</span>';
+          rightCue = '<span class="vis-end-cue">back &#8644;</span>';
+        }
+
+        return '<div class="vis-array-wrap">' +
+          labelHtml +
+          '<div class="vis-array-scroll"><div class="vis-array-frame style-' + escapeHtml(style) + '">' +
+          leftCue + '<div class="vis-cells">' + cellsHtml + "</div>" + rightCue +
+          "</div></div></div>";
+      }
+
+      function renderArrowBlock(block) {
+        return '<div class="vis-arrow"><span class="vis-arrow-icon">&darr;</span><span>' + renderInline(block.text || "") + "</span></div>";
+      }
+
+      function renderGridBlock(block) {
+        var cols = Array.isArray(block.cols) ? block.cols : [];
+        var rows = Array.isArray(block.rows) ? block.rows : [];
+        var activeMap = {};
+        var doneMap = {};
+
+        (block.active || []).forEach(function (pair) {
+          if (Array.isArray(pair) && pair.length >= 2) activeMap[pair[0] + "," + pair[1]] = true;
+        });
+        (block.done || []).forEach(function (pair) {
+          if (Array.isArray(pair) && pair.length >= 2) doneMap[pair[0] + "," + pair[1]] = true;
+        });
+
+        var thead = "<thead><tr><th></th>" + cols.map(function (c) {
+          return "<th>" + escapeHtml(c) + "</th>";
+        }).join("") + "</tr></thead>";
+
+        var tbody = "<tbody>" + rows.map(function (row, rIdx) {
+          var rowCells = Array.isArray(row.cells) ? row.cells : [];
+          return "<tr><th>" + escapeHtml(row.label || "") + "</th>" +
+            rowCells.map(function (val, cIdx) {
+              var key = rIdx + "," + cIdx;
+              var cls = activeMap[key] ? ' class="state-active"' : (doneMap[key] ? ' class="state-done"' : "");
+              return "<td" + cls + ">" + escapeHtml(val) + "</td>";
+            }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+
+        return '<div class="vis-grid-wrap">' +
+          (block.label ? '<div class="vis-block-label">' + renderInline(block.label) + "</div>" : "") +
+          '<div class="vis-grid-scroll"><table class="vis-grid">' + thead + tbody + "</table></div></div>";
+      }
+
+      function renderTreeBlock(block) {
+        var nodes = Array.isArray(block.nodes) ? block.nodes : [];
+        var edges = Array.isArray(block.edges) ? block.edges : [];
+        var width = Number(block.width) || 560;
+        var height = Number(block.height) || 220;
+        var directed = Boolean(block.directed);
+        var uid = "tr" + (++svgMarkerSeq);
+
+        var nodeMap = {};
+        var minX = 0, minY = 0, maxX = width, maxY = height;
+
+        for (var i = 0; i < nodes.length; i++) {
+          var nd = nodes[i];
+          var lbl = String(nd.label == null ? "" : nd.label);
+          var isPill = lbl.length > 3;
+          var hw = isPill ? Math.max(24, lbl.length * 4.3 + 12) : 20;
+          var hh = isPill ? 17 : 20;
+          var entry = {
+            id: nd.id,
+            x: Number(nd.x) || 0,
+            y: Number(nd.y) || 0,
+            label: lbl,
+            sub: nd.sub != null ? String(nd.sub) : "",
+            state: nd.state || "normal",
+            isPill: isPill,
+            hw: hw,
+            hh: hh
+          };
+          nodeMap[nd.id] = entry;
+          minX = Math.min(minX, entry.x - hw - 10);
+          maxX = Math.max(maxX, entry.x + hw + 10);
+          minY = Math.min(minY, entry.y - hh - 10);
+          maxY = Math.max(maxY, entry.y + hh + (entry.sub ? 22 : 10));
+        }
+
+        var vbX = Math.floor(minX);
+        var vbY = Math.floor(minY);
+        var vbW = Math.ceil(maxX - vbX);
+        var vbH = Math.ceil(maxY - vbY);
+
+        function boundaryOffset(node, dx, dy, pad) {
+          var dist = Math.hypot(dx, dy);
+          if (dist < 0.001) return { x: node.x, y: node.y };
+          var ux = dx / dist;
+          var uy = dy / dist;
+          if (!node.isPill) {
+            var r = node.hw + pad;
+            return { x: node.x + ux * r, y: node.y + uy * r };
+          }
+          var tx = Math.abs(ux) > 1e-4 ? (node.hw + pad) / Math.abs(ux) : 1e9;
+          var ty = Math.abs(uy) > 1e-4 ? (node.hh + pad) / Math.abs(uy) : 1e9;
+          var t = Math.min(tx, ty);
+          return { x: node.x + ux * t, y: node.y + uy * t };
+        }
+
+        var defs = "";
+        if (directed) {
+          defs = "<defs>" +
+            '<marker id="' + uid + '-arr-n" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--muted-light)"/></marker>' +
+            '<marker id="' + uid + '-arr-a" viewBox="0 0 10 10" refX="8.5" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="var(--accent)"/></marker>' +
+            "</defs>";
+        }
+
+        var edgesSvg = "";
+        for (var e = 0; e < edges.length; e++) {
+          var eg = edges[e];
+          var a = nodeMap[eg.from];
+          var b = nodeMap[eg.to];
+          if (!a || !b) continue;
+
+          var dx = b.x - a.x;
+          var dy = b.y - a.y;
+          var p1 = boundaryOffset(a, dx, dy, 1);
+          var p2 = boundaryOffset(b, -dx, -dy, directed ? 3 : 1);
+
+          var st = eg.state || "normal";
+          var stroke = st === "active" ? "var(--accent)" : "var(--border-strong)";
+          var strokeW = st === "active" ? "2.4" : "1.8";
+          var dash = st === "dashed" ? ' stroke-dasharray="5 4"' : "";
+          var marker = directed ? (' marker-end="url(#' + uid + (st === "active" ? "-arr-a" : "-arr-n") + ')"') : "";
+
+          edgesSvg += '<line x1="' + p1.x.toFixed(1) + '" y1="' + p1.y.toFixed(1) +
+            '" x2="' + p2.x.toFixed(1) + '" y2="' + p2.y.toFixed(1) +
+            '" stroke="' + stroke + '" stroke-width="' + strokeW + '"' + dash + marker + "/>";
+
+          if (eg.label != null && eg.label !== "") {
+            var mx = (p1.x + p2.x) / 2;
+            var my = (p1.y + p2.y) / 2;
+            var eTxt = escapeHtml(eg.label);
+            edgesSvg += '<text x="' + mx.toFixed(1) + '" y="' + (my - 3).toFixed(1) +
+              '" text-anchor="middle" font-size="11" font-weight="700" fill="' +
+              (st === "active" ? "var(--accent-text)" : "var(--muted)") +
+              '" style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">' +
+              eTxt + "</text>";
+          }
+        }
+
+        var nodesSvg = "";
+        for (var k = 0; k < nodes.length; k++) {
+          var nd2 = nodeMap[nodes[k].id];
+          var fill = "var(--surface)";
+          var stroke2 = "var(--border-strong)";
+          var textFill = "var(--text)";
+          var sw = "1.8";
+          var extra = "";
+
+          if (nd2.state === "active") {
+            fill = "var(--accent-soft)";
+            stroke2 = "var(--accent)";
+            textFill = "var(--accent-text)";
+            sw = "2.4";
+          } else if (nd2.state === "done") {
+            fill = "var(--success-soft)";
+            stroke2 = "var(--success)";
+            textFill = "var(--success)";
+            sw = "2.2";
+          } else if (nd2.state === "muted") {
+            fill = "var(--bg-subtle)";
+            stroke2 = "var(--border)";
+            textFill = "var(--muted-light)";
+            extra = ' stroke-dasharray="4 3" opacity="0.65"';
+          }
+
+          nodesSvg += "<g" + (nd2.state === "muted" ? ' opacity="0.7"' : "") + ">";
+          if (nd2.isPill) {
+            nodesSvg += '<rect x="' + (nd2.x - nd2.hw).toFixed(1) + '" y="' + (nd2.y - nd2.hh).toFixed(1) +
+              '" width="' + (nd2.hw * 2).toFixed(1) + '" height="' + (nd2.hh * 2).toFixed(1) +
+              '" rx="16" fill="' + fill + '" stroke="' + stroke2 + '" stroke-width="' + sw + '"' + extra + "/>";
+          } else {
+            nodesSvg += '<circle cx="' + nd2.x.toFixed(1) + '" cy="' + nd2.y.toFixed(1) +
+              '" r="' + nd2.hw + '" fill="' + fill + '" stroke="' + stroke2 + '" stroke-width="' + sw + '"' + extra + "/>";
+          }
+
+          nodesSvg += '<text x="' + nd2.x.toFixed(1) + '" y="' + (nd2.y + 4.5).toFixed(1) +
+            '" text-anchor="middle" font-size="12.5" font-weight="700" fill="' + textFill + '">' +
+            escapeHtml(nd2.label) + "</text>";
+
+          if (nd2.sub) {
+            nodesSvg += '<text x="' + nd2.x.toFixed(1) + '" y="' + (nd2.y + nd2.hh + 14).toFixed(1) +
+              '" text-anchor="middle" font-size="10.8" font-weight="600" fill="var(--muted-light)" ' +
+              'style="paint-order:stroke;stroke:var(--surface);stroke-width:4px;stroke-linejoin:round;">' +
+              escapeHtml(nd2.sub) + "</text>";
+          }
+          nodesSvg += "</g>";
+        }
+
+        return '<div class="vis-tree-wrap">' +
+          '<svg class="vis-tree-svg" style="max-width:' + Math.max(width, vbW) + 'px" viewBox="' +
+          vbX + " " + vbY + " " + vbW + " " + vbH + '" role="img" aria-label="Sơ đồ cấu trúc">' +
+          defs + edgesSvg + nodesSvg + "</svg></div>";
+      }
+
+      function renderBlock(block) {
+        if (!block || typeof block !== "object") return "";
+        if (block.type === "array") return renderArrayBlock(block);
+        if (block.type === "arrow") return renderArrowBlock(block);
+        if (block.type === "grid") return renderGridBlock(block);
+        if (block.type === "tree") return renderTreeBlock(block);
+        return "";
+      }
+
+      function renderVisual(visual, itemKey) {
+        if (!visual || typeof visual !== "object") return "";
+        var captionHtml = visual.caption ? '<div class="visual-caption">' + renderInline(visual.caption) + "</div>" : '<div class="visual-caption">Minh họa trực quan</div>';
+
+        if (visual.mode === "steps") {
+          var steps = Array.isArray(visual.steps) ? visual.steps : [];
+          if (!steps.length) return "";
+          var cur = state.stepByItem[itemKey] || 0;
+          if (cur < 0) cur = 0;
+          if (cur >= steps.length) cur = steps.length - 1;
+          state.stepByItem[itemKey] = cur;
+
+          var step = steps[cur];
+          var dots = steps.map(function (_, idx) {
+            var cls = "step-dot" + (idx === cur ? " active" : (idx < cur ? " done" : ""));
+            return '<button type="button" class="' + cls + '" data-step-goto="' + idx + '" aria-label="Bước ' + (idx + 1) + '"></button>';
+          }).join("");
+
+          var blocksHtml = (step.blocks || []).map(renderBlock).join("");
+
+          return '<section class="section">' +
+            '<h2 class="section-heading">Minh họa từng bước</h2>' +
+            '<div class="visual-card" data-visual-steps="1">' +
+              '<div class="visual-header">' +
+                captionHtml +
+                '<div class="stepper-bar">' +
+                  '<button type="button" class="step-btn" data-step-action="prev"' + (cur === 0 ? " disabled" : "") + '>&larr; Bước trước</button>' +
+                  '<span class="step-counter">Bước ' + (cur + 1) + "/" + steps.length + "</span>" +
+                  '<button type="button" class="step-btn" data-step-action="next"' + (cur === steps.length - 1 ? " disabled" : "") + '>Bước sau &rarr;</button>' +
+                  '<button type="button" class="step-btn" data-step-action="reset"' + (cur === 0 ? " disabled" : "") + '>Đặt lại</button>' +
+                  '<span class="kbd-hint">&larr;/&rarr;</span>' +
+                "</div>" +
+              "</div>" +
+              '<div class="step-dots">' + dots + "</div>" +
+              '<div class="step-info">' +
+                '<div class="step-title">' + renderInline(step.title || ("Bước " + (cur + 1))) + "</div>" +
+                (step.note ? '<div class="step-note">' + renderInline(step.note) + "</div>" : "") +
+              "</div>" +
+              '<div class="visual-stage">' + blocksHtml + "</div>" +
+            "</div></section>";
+        }
+
+        // Default: diagram
+        var dBlocks = Array.isArray(visual.blocks) ? visual.blocks : [];
+        if (!dBlocks.length) return "";
+        return '<section class="section">' +
+          '<h2 class="section-heading">Minh họa trực quan</h2>' +
+          '<div class="visual-card">' +
+            '<div class="visual-header">' + captionHtml + "</div>" +
+            '<div class="visual-stage">' + dBlocks.map(renderBlock).join("") + "</div>" +
+          "</div></section>";
+      }
+
+      /* =====================================================================
+         5. Shared Section Renderers
+         ===================================================================== */
+      var codeStore = {};
+      var codeSeq = 0;
+
+      function renderPointsSection(title, list, badgeNum) {
+        if (!Array.isArray(list) || !list.length) return "";
+        var badge = badgeNum != null ? '<span class="section-badge">' + escapeHtml(badgeNum) + "</span>" : "";
+        return '<section class="section"><div class="section-card">' +
+          '<h2 class="section-heading">' + badge + escapeHtml(title) + "</h2>" +
+          '<ul class="point-list">' +
+          list.map(function (pt) { return "<li>" + renderInline(pt) + "</li>"; }).join("") +
+          "</ul></div></section>";
+      }
+
+      function renderTableBlock(tbl, heading) {
+        if (!tbl) return "";
+        var cols = tbl.headers || tbl.columns || [];
+        var rows = Array.isArray(tbl.rows) ? tbl.rows : [];
+        if (!cols.length && !rows.length) return "";
+        var titleHtml = heading ? '<h2 class="section-heading">' + escapeHtml(heading) + "</h2>" : "";
+        var thead = cols.length
+          ? "<thead><tr>" + cols.map(function (c) { return "<th>" + renderInline(c) + "</th>"; }).join("") + "</tr></thead>"
+          : "";
+        var tbody = "<tbody>" + rows.map(function (row) {
+          return "<tr>" + (row || []).map(function (cell) { return "<td>" + renderInline(cell) + "</td>"; }).join("") + "</tr>";
+        }).join("") + "</tbody>";
+        return '<section class="section">' + titleHtml +
+          '<div class="table-wrap"><table class="data-table">' + thead + tbody + "</table></div></section>";
+      }
+
+      function renderTechniquesSection(title, techniques, badgeNum) {
+        if (!Array.isArray(techniques) || !techniques.length) return "";
+        var badge = badgeNum != null ? '<span class="section-badge">' + escapeHtml(badgeNum) + "</span>" : "";
+        var cards = techniques.map(function (t, idx) {
+          return '<div class="tech-card">' +
+            '<div class="tech-card-head"><span class="tech-branch-dot">#' + (idx + 1) + "</span><span>" + renderInline(t.label) + "</span></div>" +
+            '<div class="tech-card-detail">' + renderInline(t.detail) + "</div>" +
+          "</div>";
+        }).join("");
+
+        return '<section class="section">' +
+          '<h2 class="section-heading">' + badge + escapeHtml(title) + "</h2>" +
+          '<div class="tech-grid">' + cards + "</div></section>";
+      }
+
+      function renderPitfallsSection(title, pitfalls) {
+        if (!Array.isArray(pitfalls) || !pitfalls.length) return "";
+        var rows = pitfalls.map(function (p) {
+          return "<tr>" +
+            '<td><span class="pitfall-wrong">&#10005; ' + renderInline(p.wrong) + "</span></td>" +
+            '<td><span class="pitfall-right">&#10003; ' + renderInline(p.right) + "</span></td>" +
+            "<td>" + renderInline(p.note) + "</td>" +
+          "</tr>";
+        }).join("");
+
+        return '<section class="section">' +
+          '<h2 class="section-heading">' + escapeHtml(title) + "</h2>" +
+          '<div class="table-wrap"><table class="data-table pitfall-table">' +
+            "<thead><tr><th>Hay quên / Tránh</th><th>Cách đúng</th><th>Ghi chú</th></tr></thead>" +
+            "<tbody>" + rows + "</tbody>" +
+          "</table></div></section>";
+      }
+
+      function renderCodeSection(codeObj) {
+        if (!codeObj) return "";
+        var normalized = typeof codeObj === "string" ? { snippet: codeObj } : codeObj;
+        var snippet = String(normalized.snippet || "").replace(/^\n+|\n+$/g, "");
+        if (!snippet) return "";
+
+        var cid = "c" + (++codeSeq);
+        codeStore[cid] = snippet;
+
+        var lineCount = snippet.split("\n").length;
+        var linesHtml = "";
+        for (var i = 1; i <= lineCount; i++) linesHtml += i + (i < lineCount ? "\n" : "");
+
+        var headersPill = normalized.headers
+          ? '<span class="code-headers-pill">Header: ' + escapeHtml(normalized.headers) + "</span>"
+          : "";
+
+        return '<section class="section">' +
+          '<h2 class="section-heading">Cài đặt lõi</h2>' +
+          '<div class="code-card">' +
+            '<div class="code-header">' +
+              '<div class="code-meta"><span class="code-lang">C++14</span>' + headersPill + "</div>" +
+              '<button type="button" class="copy-btn" data-copy-id="' + cid + '">' +
+                '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>' +
+                "<span>Sao chép</span>" +
+              "</button>" +
+            "</div>" +
+            '<div class="code-body">' +
+              '<div class="code-lines" aria-hidden="true"><pre style="margin:0;font:inherit">' + linesHtml + "</pre></div>" +
+              '<pre class="code-pre"><code>' + highlightCpp(snippet) + "</code></pre>" +
+            "</div>" +
+          "</div></section>";
+      }
+
+      /* =====================================================================
+         5b. Links Tab & Article Related Box Renderers
+         ===================================================================== */
+      function renderTabLegend() {
+        var order = ["ds", "algo", "adv", "math"];
+        return '<div class="tab-legend" aria-label="Chú giải màu nhóm kiến thức">' +
+          '<span class="tab-legend-title">Màu nhóm:</span>' +
+          order.map(function (id) {
+            var b = TAB_BADGE[id];
+            return '<span class="tab-legend-item">' +
+              '<span class="tab-dot tab-' + id + '"></span>' +
+              "<strong>" + escapeHtml(b.tag) + "</strong>" +
+              "<span>" + escapeHtml(b.name) + "</span>" +
+            "</span>";
+          }).join("") +
+        "</div>";
+      }
+
+      function renderLinkChip(ref, isCurrent) {
+        var info = resolveNodeInfo(ref);
+        var href = "#" + encodeURIComponent(info.tab) + "/" + encodeURIComponent(info.id);
+        var cls = "link-chip tab-" + escapeHtml(info.tab) + (isCurrent ? " is-current" : "");
+        return '<a href="' + href + '" class="' + cls + '" data-nav-tab="' + escapeHtml(info.tab) + '" data-nav-id="' + escapeHtml(info.id) + '">' +
+          '<span class="tab-dot tab-' + escapeHtml(info.tab) + '"></span>' +
+          '<span class="link-chip-tag">' + escapeHtml(info.tag) + "</span>" +
+          "<span>" + escapeHtml(info.title) + "</span>" +
+        "</a>";
+      }
+
+      function renderArticleRelatedSection(tabId, itemId) {
+        var bucket = LINKS_BY_ITEM[tabId + ":" + itemId];
+        if (!bucket) return "";
+        var hasPrereqs = bucket.prereqs.length > 0;
+        var hasNexts = bucket.nexts.length > 0;
+        var hasCombos = bucket.combos.length > 0;
+        if (!hasPrereqs && !hasNexts && !hasCombos) return "";
+
+        var groupsHtml = "";
+
+        if (hasPrereqs) {
+          groupsHtml += '<div class="related-group">' +
+            '<div class="related-group-label">Nền tảng liên quan</div>' +
+            '<div class="related-edge-list">' +
+            bucket.prereqs.map(function (e) {
+              return '<div class="related-edge-item">' +
+                renderLinkChip(e.ref, false) +
+                (e.note ? '<span class="related-edge-note">&mdash; ' + renderInline(e.note) + "</span>" : "") +
+              "</div>";
+            }).join("") +
+            "</div></div>";
+        }
+
+        if (hasNexts) {
+          groupsHtml += '<div class="related-group">' +
+            '<div class="related-group-label">Mở rộng tiếp theo</div>' +
+            '<div class="related-edge-list">' +
+            bucket.nexts.map(function (e) {
+              return '<div class="related-edge-item">' +
+                renderLinkChip(e.ref, false) +
+                (e.note ? '<span class="related-edge-note">&mdash; ' + renderInline(e.note) + "</span>" : "") +
+              "</div>";
+            }).join("") +
+            "</div></div>";
+        }
+
+        if (hasCombos) {
+          groupsHtml += '<div class="related-group">' +
+            '<div class="related-group-label">Thường kết hợp trong bài tổng hợp</div>' +
+            '<div class="related-combo-list">' +
+            bucket.combos.map(function (cb) {
+              var formula = (cb.parts || []).map(function (p) {
+                return renderLinkChip(p, p.tab === tabId && p.id === itemId);
+              }).join('<span class="combo-plus">+</span>');
+              return '<div class="related-combo-item">' +
+                '<button type="button" class="related-combo-title" data-nav-tab="links" data-nav-id="combos" data-focus-id="' + escapeHtml(cb.id || "") + '">' +
+                  "<span>" + renderInline(cb.title || "") + "</span>" +
+                  (cb.category ? '<span class="combo-cat-pill">' + escapeHtml(cb.category) + "</span>" : "") +
+                "</button>" +
+                '<div class="combo-formula">' + formula + "</div>" +
+              "</div>";
+            }).join("") +
+            "</div></div>";
+        }
+
+        return '<section class="section">' +
+          '<div class="related-card">' +
+            '<div class="related-head">' +
+              '<h2 class="section-heading">Liên hệ &amp; Kết hợp</h2>' +
+              '<button type="button" class="related-map-btn" data-nav-tab="links" data-nav-id="chains">Bản đồ liên hệ &rarr;</button>' +
+            "</div>" +
+            '<div class="related-groups">' + groupsHtml + "</div>" +
+          "</div></section>";
+      }
+
+      function renderLinksChainsView() {
+        var chains = DATA_LINKS.chains;
+        var headerHtml =
+          '<header class="article-header">' +
+            '<span class="article-eyebrow">Liên hệ &amp; Kết hợp</span>' +
+            '<div class="article-title-row">' +
+              '<h1 class="article-title">Mạch tiến hóa kiến thức</h1>' +
+              '<span class="article-en">Knowledge Progression</span>' +
+            "</div>" +
+            '<div class="meta-chips">' +
+              '<span class="meta-chip"><span class="meta-chip-label">Số mạch</span><code>' + chains.length + "</code></span>" +
+              '<span class="meta-chip"><span class="meta-chip-label">Liên kết trực tiếp</span><code>' + DATA_LINKS.edges.length + "</code></span>" +
+            "</div>" +
+          "</header>";
+
+        if (!chains.length) {
+          return headerHtml + '<div class="empty-notice">Chưa bổ sung dữ liệu mạch tiến hóa.</div>';
+        }
+
+        var cardsHtml = chains.map(function (ch, idx) {
+          var steps = Array.isArray(ch.steps) ? ch.steps : [];
+          var flowParts = [];
+          for (var s = 0; s < steps.length; s++) {
+            var stepNodes = Array.isArray(steps[s]) ? steps[s] : [];
+            if (!stepNodes.length) continue;
+            if (flowParts.length) {
+              flowParts.push('<span class="chain-arrow" aria-hidden="true">&rarr;</span>');
+            }
+            var stepCls = "chain-step" + (stepNodes.length > 1 ? " is-group" : "");
+            flowParts.push(
+              '<div class="' + stepCls + '">' +
+                stepNodes.map(function (nd) { return renderLinkChip(nd, false); }).join("") +
+              "</div>"
+            );
+          }
+
+          var numStr = idx < 9 ? "0" + (idx + 1) : String(idx + 1);
+          return '<article class="chain-card" data-card-id="' + escapeHtml(ch.id || "") + '">' +
+            '<div class="chain-card-head">' +
+              '<span class="chain-num">' + numStr + "</span>" +
+              "<div>" +
+                '<h2 class="chain-title">' + renderInline(ch.title || "") + "</h2>" +
+                (ch.summary ? '<p class="chain-summary">' + renderInline(ch.summary) + "</p>" : "") +
+              "</div>" +
+            "</div>" +
+            '<div class="chain-flow-scroll"><div class="chain-flow">' + flowParts.join("") + "</div></div>" +
+          "</article>";
+        }).join("");
+
+        return headerHtml + renderTabLegend() + '<div class="chain-list">' + cardsHtml + "</div>";
+      }
+
+      function getFilteredCombos() {
+        var cat = state.comboCategory || "";
+        var q = normalizeVi(state.comboQuery || "");
+        var tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+        return DATA_LINKS.combos.filter(function (cb, idx) {
+          if (cat && (cb.category || "Khác") !== cat) return false;
+          if (!tokens.length) return true;
+          var hay = COMBO_HAYSTACKS[cb.id || ("combo-" + idx)] || "";
+          for (var i = 0; i < tokens.length; i++) {
+            if (hay.indexOf(tokens[i]) === -1) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderComboCardsHtml(list) {
+        if (!list.length) {
+          return '<div class="empty-notice">' +
+            "<span>Không có tổ hợp nào khớp bộ lọc hiện tại.</span>" +
+            '<button type="button" class="step-btn" data-combo-reset="1">Xóa bộ lọc</button>' +
+          "</div>";
+        }
+        return list.map(function (cb) {
+          var formula = (cb.parts || []).map(function (p) {
+            return renderLinkChip(p, false);
+          }).join('<span class="combo-plus">+</span>');
+
+          return '<article class="combo-card" data-card-id="' + escapeHtml(cb.id || "") + '">' +
+            '<div class="combo-card-head">' +
+              '<h2 class="combo-title">' + renderInline(cb.title || "") + "</h2>" +
+              (cb.category ? '<span class="combo-cat-pill">' + escapeHtml(cb.category) + "</span>" : "") +
+            "</div>" +
+            '<div class="combo-formula">' + formula + "</div>" +
+            '<div class="combo-meta">' +
+              (cb.problem ? '<div class="combo-row"><span class="combo-row-label">Bài toán</span><span class="combo-row-val">' + renderInline(cb.problem) + "</span></div>" : "") +
+              (cb.how ? '<div class="combo-row"><span class="combo-row-label">Cách phối hợp</span><span class="combo-row-val">' + renderInline(cb.how) + "</span></div>" : "") +
+            "</div>" +
+          "</article>";
+        }).join("");
+      }
+
+      function renderLinksCombosView() {
+        var combos = DATA_LINKS.combos;
+        var filtered = getFilteredCombos();
+        var headerHtml =
+          '<header class="article-header">' +
+            '<span class="article-eyebrow">Liên hệ &amp; Kết hợp</span>' +
+            '<div class="article-title-row">' +
+              '<h1 class="article-title">Tổ hợp nhiều thuật toán</h1>' +
+              '<span class="article-en">Algorithm Combinations</span>' +
+            "</div>" +
+            '<div class="meta-chips">' +
+              '<span class="meta-chip"><span class="meta-chip-label">Tổng tổ hợp</span><code>' + combos.length + "</code></span>" +
+              '<span class="meta-chip"><span class="meta-chip-label">Nhóm bài toán</span><code>' + COMBO_CATEGORIES.length + "</code></span>" +
+            "</div>" +
+          "</header>";
+
+        if (!combos.length) {
+          return headerHtml + '<div class="empty-notice">Chưa bổ sung dữ liệu tổ hợp thuật toán.</div>';
+        }
+
+        var catChips = '<button type="button" class="filter-chip' + (!state.comboCategory ? " active" : "") + '" data-filter-cat="">' +
+          '<span>Tất cả</span><span class="filter-chip-count">' + combos.length + "</span></button>" +
+          COMBO_CATEGORIES.map(function (c) {
+            var act = state.comboCategory === c.name;
+            return '<button type="button" class="filter-chip' + (act ? " active" : "") + '" data-filter-cat="' + escapeHtml(c.name) + '">' +
+              "<span>" + escapeHtml(c.name) + '</span><span class="filter-chip-count">' + c.count + "</span></button>";
+          }).join("");
+
+        var hasQuery = (state.comboQuery || "").length > 0;
+        var toolbarHtml =
+          '<div class="combo-toolbar">' +
+            '<div class="filter-chips" id="comboCatChips">' + catChips + "</div>" +
+            '<div class="combo-filter-row">' +
+              '<div class="combo-filter-input-wrap' + (hasQuery ? " has-value" : "") + '" id="comboFilterWrap">' +
+                '<svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+                '<input type="search" id="comboFilterInput" class="combo-filter-input" value="' + escapeHtml(state.comboQuery || "") + '" placeholder="Lọc nhanh theo tên thuật toán, kỹ thuật..." autocomplete="off" aria-label="Lọc nhanh tổ hợp">' +
+                '<button type="button" id="comboFilterClear" class="combo-filter-clear" aria-label="Xóa lọc">&times;</button>' +
+              "</div>" +
+              '<span class="combo-count" id="comboCountText">' + filtered.length + "/" + combos.length + " tổ hợp</span>" +
+            "</div>" +
+          "</div>";
+
+        return headerHtml +
+          renderTabLegend() +
+          toolbarHtml +
+          '<div class="combo-list" id="comboListContainer">' + renderComboCardsHtml(filtered) + "</div>";
+      }
+
+      function updateComboListOnly() {
+        var container = document.getElementById("comboListContainer");
+        if (!container) return;
+        var filtered = getFilteredCombos();
+        container.innerHTML = renderComboCardsHtml(filtered);
+        var countEl = document.getElementById("comboCountText");
+        if (countEl) countEl.textContent = filtered.length + "/" + DATA_LINKS.combos.length + " tổ hợp";
+        var wrapEl = document.getElementById("comboFilterWrap");
+        if (wrapEl) wrapEl.classList.toggle("has-value", (state.comboQuery || "").length > 0);
+        var chipsEl = document.getElementById("comboCatChips");
+        if (chipsEl) {
+          var btns = chipsEl.querySelectorAll("[data-filter-cat]");
+          for (var i = 0; i < btns.length; i++) {
+            btns[i].classList.toggle("active", btns[i].getAttribute("data-filter-cat") === (state.comboCategory || ""));
+          }
+        }
+      }
+
+      function applyCardFocus() {
+        if (state.tabId !== "links" || !state.focusId) return;
+        var cards = elContent.querySelectorAll("[data-card-id]");
+        var target = null;
+        for (var i = 0; i < cards.length; i++) {
+          if (cards[i].getAttribute("data-card-id") === state.focusId) {
+            target = cards[i];
+            break;
+          }
+        }
+        if (!target) return;
+        if (typeof target.scrollIntoView === "function") {
+          try { target.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+        }
+        target.classList.add("card-flash");
+        clearTimeout(target._flashTimer);
+        target._flashTimer = setTimeout(function () {
+          target.classList.remove("card-flash");
+        }, 1800);
+      }
+
+      /* =====================================================================
+         6. Application State & Routing
+         ===================================================================== */
+      var state = {
+        tabId: "ds",
+        viewId: null, // "overview", item.id, "chains", or "combos"
+        focusId: "",
+        search: "",
+        comboCategory: "",
+        comboQuery: "",
+        stepByItem: {}
+      };
+
+      function getDefaultViewId(tab) {
+        if (tab.kind === "links") return "chains";
+        if (tab.data.items.length > 0) return tab.data.items[0].id;
+        if (tab.data.overview) return "overview";
+        return null;
+      }
+
+      function syncFromHash() {
+        var hash = (window.location.hash || "").replace(/^#/, "");
+        state.focusId = "";
+        if (!hash) {
+          state.tabId = "ds";
+          state.viewId = getDefaultViewId(getTab("ds"));
+          return;
+        }
+        var segs = hash.split("/");
+        var tab = getTab(segs[0]);
+        state.tabId = tab.id;
+        var target = segs[1] || "";
+
+        if (tab.kind === "links") {
+          state.viewId = target === "combos" ? "combos" : "chains";
+          if (segs[2]) {
+            try { state.focusId = decodeURIComponent(segs[2]); } catch (e) { state.focusId = segs[2]; }
+            if (state.viewId === "combos") {
+              state.comboCategory = "";
+              state.comboQuery = "";
+            }
+          }
+          return;
+        }
+
+        if (target === "overview" && tab.data.overview) {
+          state.viewId = "overview";
+          return;
+        }
+        if (target) {
+          for (var i = 0; i < tab.data.items.length; i++) {
+            if (tab.data.items[i].id === target) {
+              state.viewId = target;
+              return;
+            }
+          }
+        }
+        state.viewId = getDefaultViewId(tab);
+      }
+
+      function updateHash() {
+        var nextHash = "#" + state.tabId + (state.viewId ? "/" + state.viewId : "");
+        if (state.tabId === "links" && state.focusId) {
+          nextHash += "/" + encodeURIComponent(state.focusId);
+        }
+        if (window.location.hash !== nextHash) {
+          try {
+            history.replaceState(null, "", nextHash);
+          } catch (e) {
+            window.location.hash = nextHash;
+          }
+        }
+      }
+
+      function selectLocation(tabId, viewId, scrollTop, focusId) {
+        var tab = getTab(tabId);
+        state.tabId = tab.id;
+        state.focusId = focusId || "";
+
+        if (tab.kind === "links") {
+          state.viewId = viewId === "combos" ? "combos" : "chains";
+          if (state.viewId === "combos" && state.focusId) {
+            state.comboCategory = "";
+            state.comboQuery = "";
+          }
+        } else if (viewId === "overview" && tab.data.overview) {
+          state.viewId = "overview";
+        } else if (viewId && tab.data.items.some(function (it) { return it.id === viewId; })) {
+          state.viewId = viewId;
+        } else {
+          state.viewId = getDefaultViewId(tab);
+        }
+
+        updateHash();
+        document.body.classList.remove("sidebar-open");
+        renderAll();
+        if (state.tabId === "links" && state.focusId) {
+          applyCardFocus();
+        } else if (scrollTop !== false) {
+          window.scrollTo({ top: 0, behavior: "auto" });
+        }
+      }
+
+      /* =====================================================================
+         7. UI Rendering: Tabs, Sidebar, Main Content
+         ===================================================================== */
+      var elTabsNav = document.getElementById("tabsNav");
+      var elSidebar = document.getElementById("sidebar");
+      var elContent = document.getElementById("contentInner");
+      var elSearchInput = document.getElementById("searchInput");
+      var elSearchWrap = document.getElementById("searchWrap");
+      var elThemeBtn = document.getElementById("themeBtn");
+
+      function renderTabs() {
+        elTabsNav.innerHTML = TABS.map(function (t) {
+          var isActive = t.id === state.tabId;
+          var count = t.kind === "links"
+            ? (DATA_LINKS.chains.length + DATA_LINKS.combos.length)
+            : t.data.items.length;
+          return '<button type="button" class="tab-btn' + (isActive ? " active" : "") + '" data-tab-id="' + t.id + '" title="' + escapeHtml(t.label) + '">' +
+            '<span class="tab-label-full">' + escapeHtml(t.label) + "</span>" +
+            '<span class="tab-label-short">' + escapeHtml(t.shortLabel) + "</span>" +
+            '<span class="tab-count">' + count + "</span>" +
+          "</button>";
+        }).join("");
+      }
+
+      function renderSidebar() {
+        var q = normalizeVi(state.search);
+
+        // Search mode across all tabs (including chains & combos)
+        if (q) {
+          var tokens = q.split(/\s+/).filter(Boolean);
+          var matches = SEARCH_INDEX.filter(function (entry) {
+            for (var i = 0; i < tokens.length; i++) {
+              if (entry.haystack.indexOf(tokens[i]) === -1) return false;
+            }
+            return true;
+          });
+
+          if (!matches.length) {
+            elSidebar.innerHTML = '<div class="nav-empty">Không tìm thấy kết quả cho &ldquo;' + escapeHtml(state.search) + "&rdquo;.</div>";
+            return;
+          }
+
+          // Put current tab matches first
+          matches.sort(function (a, b) {
+            var aCur = a.tabId === state.tabId ? 0 : 1;
+            var bCur = b.tabId === state.tabId ? 0 : 1;
+            return aCur - bCur;
+          });
+
+          var html = '<div class="sidebar-group"><div class="sidebar-group-label">Kết quả tìm kiếm (' + matches.length + ")</div>";
+          html += matches.map(function (m) {
+            var isActive = m.tabId === state.tabId && m.viewId === state.viewId && (!m.focusId || m.focusId === state.focusId);
+            var focusAttr = m.focusId ? (' data-focus-id="' + escapeHtml(m.focusId) + '"') : "";
+            return '<button type="button" class="nav-item' + (isActive ? " active" : "") + '" data-nav-tab="' + m.tabId + '" data-nav-id="' + escapeHtml(m.viewId) + '"' + focusAttr + ">" +
+              '<span class="nav-item-title"><span>' + escapeHtml(m.title) + '</span><span class="search-tab-pill">' + escapeHtml(m.tabShort) + "</span></span>" +
+              (m.sub ? '<span class="nav-item-sub">' + escapeHtml(m.sub) + "</span>" : "") +
+            "</button>";
+          }).join("");
+          html += "</div>";
+          elSidebar.innerHTML = html;
+          return;
+        }
+
+        // Links tab sidebar
+        var tab = getTab(state.tabId);
+        if (tab.kind === "links") {
+          var linksParts = [];
+          var isChains = state.viewId !== "combos";
+          var isCombos = state.viewId === "combos";
+
+          linksParts.push(
+            '<div class="sidebar-group">' +
+              '<div class="sidebar-group-label">Bản đồ &amp; Tổng hợp</div>' +
+              '<button type="button" class="nav-item' + (isChains ? " active" : "") + '" data-nav-tab="links" data-nav-id="chains">' +
+                '<span class="nav-item-title"><span>Mạch tiến hóa</span><span class="sidebar-cat-count">' + DATA_LINKS.chains.length + "</span></span>" +
+                '<span class="nav-item-sub">Luồng phát triển kiến thức</span>' +
+              "</button>" +
+              '<button type="button" class="nav-item' + (isCombos && !state.comboCategory ? " active" : "") + '" data-nav-tab="links" data-nav-id="combos" data-combo-cat="">' +
+                '<span class="nav-item-title"><span>Tổ hợp thuật toán</span><span class="sidebar-cat-count">' + DATA_LINKS.combos.length + "</span></span>" +
+                '<span class="nav-item-sub">Kết hợp đa thuật toán</span>' +
+              "</button>" +
+            "</div>"
+          );
+
+          if (COMBO_CATEGORIES.length) {
+            linksParts.push(
+              '<div class="sidebar-group">' +
+                '<div class="sidebar-group-label">Lọc nhanh tổ hợp</div>' +
+                COMBO_CATEGORIES.map(function (c) {
+                  var catActive = isCombos && state.comboCategory === c.name;
+                  return '<button type="button" class="nav-item' + (catActive ? " active" : "") + '" data-nav-tab="links" data-nav-id="combos" data-combo-cat="' + escapeHtml(c.name) + '">' +
+                    '<span class="nav-item-title"><span>' + escapeHtml(c.name) + '</span><span class="sidebar-cat-count">' + c.count + "</span></span>" +
+                  "</button>";
+                }).join("") +
+              "</div>"
+            );
+          }
+
+          elSidebar.innerHTML = linksParts.join("");
+          return;
+        }
+
+        // Normal tab sidebar
+        var parts = [];
+
+        if (tab.data.overview) {
+          var ovActive = state.viewId === "overview";
+          parts.push(
+            '<div class="nav-overview">' +
+              '<button type="button" class="nav-item' + (ovActive ? " active" : "") + '" data-nav-tab="' + tab.id + '" data-nav-id="overview">' +
+                '<span class="nav-item-title">' +
+                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>' +
+                  "<span>Bảng tổng quan</span>" +
+                "</span>" +
+              "</button>" +
+            "</div>"
+          );
+        }
+
+        if (!tab.data.items.length) {
+          parts.push('<div class="nav-empty">Chưa có mục nào.</div>');
+          elSidebar.innerHTML = parts.join("");
+          return;
+        }
+
+        var grouped = {};
+        var ungrouped = [];
+        var validGroups = {};
+        tab.data.groups.forEach(function (g) {
+          validGroups[g.id] = true;
+          grouped[g.id] = [];
+        });
+
+        tab.data.items.forEach(function (it) {
+          if (validGroups[it.group]) grouped[it.group].push(it);
+          else ungrouped.push(it);
+        });
+
+        function renderNavItem(it) {
+          var isActive = it.id === state.viewId;
+          return '<button type="button" class="nav-item' + (isActive ? " active" : "") + '" data-nav-tab="' + tab.id + '" data-nav-id="' + escapeHtml(it.id) + '">' +
+            '<span class="nav-item-title">' + escapeHtml(it.title) + "</span>" +
+            (it.titleEn ? '<span class="nav-item-sub">' + escapeHtml(it.titleEn) + "</span>" : "") +
+          "</button>";
+        }
+
+        tab.data.groups.forEach(function (g) {
+          var list = grouped[g.id] || [];
+          if (!list.length) return;
+          parts.push(
+            '<div class="sidebar-group">' +
+              '<div class="sidebar-group-label">' + escapeHtml(g.label) + "</div>" +
+              list.map(renderNavItem).join("") +
+            "</div>"
+          );
+        });
+
+        if (ungrouped.length) {
+          parts.push(
+            '<div class="sidebar-group">' +
+              '<div class="sidebar-group-label">Khác</div>' +
+              ungrouped.map(renderNavItem).join("") +
+            "</div>"
+          );
+        }
+
+        elSidebar.innerHTML = parts.join("");
+      }
+
+      function renderPager(tab, currentId) {
+        var items = tab.data.items;
+        var idx = -1;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].id === currentId) { idx = i; break; }
+        }
+        if (idx === -1 || items.length <= 1) return "";
+        var prev = idx > 0 ? items[idx - 1] : null;
+        var next = idx < items.length - 1 ? items[idx + 1] : null;
+        return '<nav class="pager" aria-label="Chuyển bài">' +
+          (prev
+            ? '<button type="button" class="pager-btn prev" data-nav-tab="' + tab.id + '" data-nav-id="' + escapeHtml(prev.id) + '">' +
+                '<span class="pager-dir">&larr; Mục trước</span>' +
+                '<span class="pager-title">' + escapeHtml(prev.title) + "</span></button>"
+            : "<div></div>") +
+          (next
+            ? '<button type="button" class="pager-btn next" data-nav-tab="' + tab.id + '" data-nav-id="' + escapeHtml(next.id) + '">' +
+                '<span class="pager-dir">Mục tiếp &rarr;</span>' +
+                '<span class="pager-title">' + escapeHtml(next.title) + "</span></button>"
+            : "") +
+        "</nav>";
+      }
+
+      function renderContent() {
+        codeStore = {};
+        var tab = getTab(state.tabId);
+
+        // Links tab
+        if (tab.kind === "links") {
+          elContent.innerHTML = state.viewId === "combos"
+            ? renderLinksCombosView()
+            : renderLinksChainsView();
+          return;
+        }
+
+        // Empty tab
+        if (!tab.data.items.length && !tab.data.overview) {
+          elContent.innerHTML =
+            '<div class="empty-notice">' +
+              '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>' +
+              "<span><strong>" + escapeHtml(tab.label) + ":</strong> Chưa bổ sung nội dung.</span>" +
+            "</div>";
+          return;
+        }
+
+        // Overview view
+        if (state.viewId === "overview" && tab.data.overview) {
+          var ov = tab.data.overview;
+          elContent.innerHTML =
+            '<header class="article-header">' +
+              '<span class="article-eyebrow">' + escapeHtml(tab.label) + "</span>" +
+              '<div class="article-title-row"><h1 class="article-title">' + escapeHtml(ov.title || "Bảng tổng quan") + "</h1></div>" +
+            "</header>" +
+            renderTableBlock(ov, "");
+          return;
+        }
+
+        // Find active item
+        var item = null;
+        for (var i = 0; i < tab.data.items.length; i++) {
+          if (tab.data.items[i].id === state.viewId) {
+            item = tab.data.items[i];
+            break;
+          }
+        }
+        if (!item) item = tab.data.items[0];
+        if (!item) {
+          elContent.innerHTML = '<div class="empty-notice">Chưa bổ sung nội dung.</div>';
+          return;
+        }
+
+        var groupLabel = tab.label;
+        for (var g = 0; g < tab.data.groups.length; g++) {
+          if (tab.data.groups[g].id === item.group) {
+            groupLabel = tab.data.groups[g].label;
+            break;
+          }
+        }
+
+        var chips = "";
+        if (item.complexity) {
+          chips += '<span class="meta-chip"><span class="meta-chip-label">Độ phức tạp</span><code>' + escapeHtml(item.complexity) + "</code></span>";
+        }
+        if (item.bounds) {
+          chips += '<span class="meta-chip"><span class="meta-chip-label">Giới hạn</span><code>' + escapeHtml(item.bounds) + "</code></span>";
+        }
+
+        var headerHtml =
+          '<header class="article-header">' +
+            '<span class="article-eyebrow">' + escapeHtml(groupLabel) + "</span>" +
+            '<div class="article-title-row">' +
+              '<h1 class="article-title">' + escapeHtml(item.title) + "</h1>" +
+              (item.titleEn ? '<span class="article-en">' + escapeHtml(item.titleEn) + "</span>" : "") +
+            "</div>" +
+            (chips ? '<div class="meta-chips">' + chips + "</div>" : "") +
+          "</header>";
+
+        var itemKey = tab.id + ":" + item.id;
+        var bodyHtml = "";
+
+        if (tab.kind === "ds") {
+          bodyHtml =
+            renderPointsSection("Bản chất", item.essence) +
+            renderPointsSection("Điều kiện & Độ phức tạp", item.conditions) +
+            renderTableBlock(item.table, "Bảng tóm tắt") +
+            renderTechniquesSection("Kỹ thuật & Thao tác", item.techniques) +
+            renderVisual(item.visual, itemKey) +
+            renderCodeSection(item.code) +
+            renderPitfallsSection("Hay quên / Lưu ý", item.pitfalls) +
+            renderPointsSection("Vận dụng", item.applications);
+        } else {
+          var isMath = tab.id === "math";
+          var tableTitle = (item.table && item.table.title) ? item.table.title : (isMath ? "Bảng công thức" : "Bảng tóm tắt");
+          bodyHtml =
+            renderPointsSection(isMath ? "Bản chất & Công thức" : "Ý tưởng", item.idea, 1) +
+            renderTableBlock(item.table, tableTitle) +
+            renderPointsSection(isMath ? "Điều kiện & Giới hạn" : "Điều kiện giải được", item.conditions, 2) +
+            renderTechniquesSection(isMath ? "Kỹ thuật & Biến thể" : "Các kỹ thuật", item.techniques, 3) +
+            renderPointsSection("Vận dụng", item.applications, 4) +
+            renderVisual(item.visual, itemKey) +
+            renderCodeSection(item.code) +
+            renderPitfallsSection(isMath ? "Lưu ý tràn số / sai số" : "Lưu ý", item.pitfalls);
+        }
+
+        elContent.innerHTML = headerHtml + bodyHtml + renderArticleRelatedSection(tab.id, item.id) + renderPager(tab, item.id);
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderSidebar();
+        renderContent();
+      }
+
+      /* =====================================================================
+         8. Theme Handling
+         ===================================================================== */
+      function isDark() {
+        return document.documentElement.getAttribute("data-theme") === "dark";
+      }
+
+      function renderThemeIcon() {
+        if (isDark()) {
+          elThemeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+          elThemeBtn.title = "Chuyển sang chế độ Sáng";
+        } else {
+          elThemeBtn.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+          elThemeBtn.title = "Chuyển sang chế độ Tối";
+        }
+      }
+
+      elThemeBtn.addEventListener("click", function () {
+        var nextDark = !isDark();
+        if (nextDark) document.documentElement.setAttribute("data-theme", "dark");
+        else document.documentElement.removeAttribute("data-theme");
+        try { localStorage.setItem("dsa_theme", nextDark ? "dark" : "light"); } catch (e) {}
+        renderThemeIcon();
+      });
+
+      /* =====================================================================
+         9. Copy Code Helper (with file:// fallback)
+         ===================================================================== */
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve) {
+          var ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          resolve();
+        });
+      }
+
+      /* =====================================================================
+         10. Stepper Control Helper
+         ===================================================================== */
+      function getCurrentStepVisual() {
+        var tab = getTab(state.tabId);
+        if (!state.viewId || state.viewId === "overview") return null;
+        for (var i = 0; i < tab.data.items.length; i++) {
+          var it = tab.data.items[i];
+          if (it.id === state.viewId && it.visual && it.visual.mode === "steps" && Array.isArray(it.visual.steps) && it.visual.steps.length) {
+            return { key: tab.id + ":" + it.id, total: it.visual.steps.length };
+          }
+        }
+        return null;
+      }
+
+      function moveStep(delta, absoluteIndex) {
+        var info = getCurrentStepVisual();
+        if (!info) return;
+        var cur = state.stepByItem[info.key] || 0;
+        var next = typeof absoluteIndex === "number" ? absoluteIndex : cur + delta;
+        if (next < 0) next = 0;
+        if (next >= info.total) next = info.total - 1;
+        if (next === cur) return;
+        state.stepByItem[info.key] = next;
+        renderContent();
+      }
+
+      /* =====================================================================
+         11. Event Listeners
+         ===================================================================== */
+      elTabsNav.addEventListener("click", function (e) {
+        var btn = e.target.closest("[data-tab-id]");
+        if (!btn) return;
+        var tabId = btn.getAttribute("data-tab-id");
+        if (tabId === state.tabId) return;
+        selectLocation(tabId, null, true);
+      });
+
+      document.addEventListener("click", function (e) {
+        var navBtn = e.target.closest("[data-nav-id]");
+        if (navBtn) {
+          if (navBtn.tagName === "A") {
+            if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+          }
+          var navTab = navBtn.getAttribute("data-nav-tab") || state.tabId;
+          var navId = navBtn.getAttribute("data-nav-id");
+          var focusId = navBtn.getAttribute("data-focus-id") || "";
+          var comboCat = navBtn.getAttribute("data-combo-cat");
+          if (navTab === "links" && navId === "combos" && comboCat !== null) {
+            state.comboCategory = comboCat;
+          }
+          selectLocation(navTab, navId, true, focusId);
+          return;
+        }
+
+        var filterCatBtn = e.target.closest("[data-filter-cat]");
+        if (filterCatBtn) {
+          state.comboCategory = filterCatBtn.getAttribute("data-filter-cat") || "";
+          state.focusId = "";
+          updateHash();
+          renderSidebar();
+          updateComboListOnly();
+          return;
+        }
+
+        var comboResetBtn = e.target.closest("[data-combo-reset]");
+        if (comboResetBtn) {
+          state.comboCategory = "";
+          state.comboQuery = "";
+          var inp = document.getElementById("comboFilterInput");
+          if (inp) inp.value = "";
+          renderSidebar();
+          updateComboListOnly();
+          return;
+        }
+
+        var comboClearBtn = e.target.closest("#comboFilterClear");
+        if (comboClearBtn) {
+          state.comboQuery = "";
+          var inp2 = document.getElementById("comboFilterInput");
+          if (inp2) {
+            inp2.value = "";
+            inp2.focus();
+          }
+          updateComboListOnly();
+          return;
+        }
+
+        var copyBtn = e.target.closest("[data-copy-id]");
+        if (copyBtn) {
+          var cid = copyBtn.getAttribute("data-copy-id");
+          var snippet = codeStore[cid];
+          if (snippet != null) {
+            copyText(snippet).then(function () {
+              copyBtn.classList.add("copied");
+              var span = copyBtn.querySelector("span");
+              if (span) span.textContent = "Đã chép";
+              clearTimeout(copyBtn._copyTimer);
+              copyBtn._copyTimer = setTimeout(function () {
+                copyBtn.classList.remove("copied");
+                if (span) span.textContent = "Sao chép";
+              }, 1700);
+            });
+          }
+          return;
+        }
+
+        var stepAct = e.target.closest("[data-step-action]");
+        if (stepAct) {
+          var act = stepAct.getAttribute("data-step-action");
+          if (act === "prev") moveStep(-1);
+          else if (act === "next") moveStep(1);
+          else if (act === "reset") moveStep(0, 0);
+          return;
+        }
+
+        var stepDot = e.target.closest("[data-step-goto]");
+        if (stepDot) {
+          moveStep(0, Number(stepDot.getAttribute("data-step-goto")));
+        }
+      });
+
+      elContent.addEventListener("input", function (e) {
+        if (e.target && e.target.id === "comboFilterInput") {
+          state.comboQuery = e.target.value;
+          updateComboListOnly();
+        }
+      });
+
+      elSearchInput.addEventListener("input", function () {
+        state.search = elSearchInput.value;
+        elSearchWrap.classList.toggle("has-value", state.search.length > 0);
+        renderSidebar();
+      });
+
+      document.getElementById("searchClear").addEventListener("click", function () {
+        state.search = "";
+        elSearchInput.value = "";
+        elSearchWrap.classList.remove("has-value");
+        renderSidebar();
+        elSearchInput.focus();
+      });
+
+      document.getElementById("printBtn").addEventListener("click", function () {
+        window.print();
+      });
+
+      document.getElementById("menuToggle").addEventListener("click", function () {
+        document.body.classList.toggle("sidebar-open");
+      });
+
+      document.getElementById("sidebarBackdrop").addEventListener("click", function () {
+        document.body.classList.remove("sidebar-open");
+      });
+
+      document.addEventListener("keydown", function (e) {
+        var tag = (document.activeElement && document.activeElement.tagName || "").toLowerCase();
+        var inInput = tag === "input" || tag === "textarea" || tag === "select";
+
+        if (e.key === "/" && !inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          e.preventDefault();
+          elSearchInput.focus();
+          return;
+        }
+
+        if (e.key === "Escape") {
+          if (document.body.classList.contains("sidebar-open")) {
+            document.body.classList.remove("sidebar-open");
+          } else if (inInput && document.activeElement === elSearchInput) {
+            state.search = "";
+            elSearchInput.value = "";
+            elSearchWrap.classList.remove("has-value");
+            elSearchInput.blur();
+            renderSidebar();
+          } else if (inInput && document.activeElement && document.activeElement.id === "comboFilterInput") {
+            state.comboQuery = "";
+            document.activeElement.value = "";
+            document.activeElement.blur();
+            updateComboListOnly();
+          }
+          return;
+        }
+
+        if (!inInput && !e.ctrlKey && !e.metaKey && !e.altKey) {
+          if (e.key === "ArrowLeft") {
+            if (getCurrentStepVisual()) {
+              e.preventDefault();
+              moveStep(-1);
+            }
+          } else if (e.key === "ArrowRight") {
+            if (getCurrentStepVisual()) {
+              e.preventDefault();
+              moveStep(1);
+            }
+          }
+        }
+      });
+
+      window.addEventListener("hashchange", function () {
+        syncFromHash();
+        renderAll();
+        applyCardFocus();
+      });
+
+      /* =====================================================================
+         12. Init
+         ===================================================================== */
+      renderThemeIcon();
+      syncFromHash();
+      renderAll();
+      applyCardFocus();
+    })();
+  </script>
+</body>
+</html>
